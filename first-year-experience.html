@@ -1,0 +1,1967 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>First-Year Experience | SEEC | Prince Mohammad Bin Fahd University</title>
+<meta name="description" content="Your first year at PMU starts here — orientation, Peer Fellows, academic success basics, and First-Year Support Meetings, all in one place.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   SEEC — Student Excellence & Empowerment Center
+   Design tokens
+   ============================================================ */
+:root{
+  /* Ink */
+  --navy-950:#061630;
+  --navy-900:#0b2247;
+  --navy-800:#123163;
+  --navy-700:#1d4a86;
+  --navy-100:#dde5f1;
+  --navy-050:#eef2f8;
+  /* Accent */
+  --orange-700:#c4540a;
+  --orange-600:#e2650a;
+  --orange-500:#f97516;
+  --orange-400:#ff9a4d;
+  --orange-100:#fdeadb;
+  --orange-050:#fff7f0;
+  /* Neutrals */
+  --white:#ffffff;
+  --mist:#f5f7fb;
+  --gray-100:#eef1f6;
+  --gray-200:#e4e9f1;
+  --gray-300:#cfd7e3;
+  --gray-400:#98a3b6;
+  --gray-500:#6a7688;
+  --gray-700:#3f4b5e;
+  --gray-900:#121b2c;
+  /* Type */
+  --font-display:'Sora', system-ui, sans-serif;
+  --font-body:'Inter', system-ui, sans-serif;
+  --font-serif:'Newsreader', Georgia, serif;
+  /* Elevation — soft, layered, navy-tinted */
+  --shadow-xs:0 1px 2px rgba(6,22,48,.05);
+  --shadow-sm:0 1px 2px rgba(6,22,48,.04), 0 4px 12px -4px rgba(6,22,48,.08);
+  --shadow-md:0 2px 4px rgba(6,22,48,.04), 0 12px 28px -8px rgba(6,22,48,.12);
+  --shadow-lg:0 4px 8px rgba(6,22,48,.05), 0 28px 56px -16px rgba(6,22,48,.24);
+  /* Geometry */
+  --r-xs:8px; --r-sm:10px; --r-md:14px; --r-lg:20px; --r-xl:26px;
+  --container:1200px;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+
+/* ============================================================
+   Base
+   ============================================================ */
+*,*::before,*::after{box-sizing:border-box;}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
+body{
+  margin:0;
+  font-family:var(--font-body);
+  color:var(--gray-900);
+  background:var(--white);
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  line-height:1.6;
+  font-size:16px;
+}
+h1,h2,h3,h4,h5{font-family:var(--font-display);color:var(--navy-900);margin:0;line-height:1.15;letter-spacing:-.015em;}
+p{margin:0;}
+a{color:inherit;text-decoration:none;}
+img{max-width:100%;display:block;}
+button{font-family:inherit;cursor:pointer;}
+ul{margin:0;padding:0;list-style:none;}
+::selection{background:var(--orange-100);color:var(--navy-900);}
+
+:focus-visible{outline:2.5px solid var(--orange-500);outline-offset:3px;border-radius:4px;}
+.hero :focus-visible,.appointment :focus-visible,.impact :focus-visible,footer :focus-visible{outline-color:var(--orange-400);}
+
+.container{max-width:var(--container);margin:0 auto;padding:0 32px;}
+.skip-link{
+  position:absolute;left:-9999px;top:0;z-index:200;background:var(--navy-900);color:#fff;
+  padding:12px 20px;border-radius:0 0 var(--r-sm) 0;font-size:14px;font-weight:600;
+}
+.skip-link:focus{left:0;}
+
+/* Section rhythm */
+.section{padding:96px 0;}
+.section--tight{padding:72px 0;}
+.section--mist{background:var(--mist);border-block:1px solid var(--gray-200);}
+
+.eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:var(--font-display);font-weight:600;font-size:11.5px;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--orange-600);
+}
+.eyebrow::before{content:"";width:20px;height:1.5px;background:currentColor;border-radius:2px;}
+.eyebrow--light{color:var(--orange-400);}
+
+.section-head{max-width:660px;margin-bottom:52px;}
+.section-head.center{margin-inline:auto;text-align:center;}
+.section-head.center .eyebrow{justify-content:center;}
+.section-head h2{font-size:clamp(28px,3.2vw,40px);margin-top:16px;font-weight:600;}
+.section-head p{margin-top:16px;color:var(--gray-500);font-size:16.5px;line-height:1.65;}
+
+/* ============================================================
+   Buttons
+   ============================================================ */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  font-family:var(--font-display);font-weight:600;font-size:14.5px;letter-spacing:-.005em;
+  padding:13px 24px;border-radius:var(--r-sm);border:1.5px solid transparent;
+  transition:background .2s var(--ease), border-color .2s var(--ease), color .2s var(--ease),
+             transform .2s var(--ease), box-shadow .2s var(--ease);
+  white-space:nowrap;
+}
+.btn svg{width:16px;height:16px;flex-shrink:0;transition:transform .2s var(--ease);}
+.btn:hover{transform:translateY(-1px);}
+.btn:active{transform:translateY(0);}
+.btn:hover svg:not(.btn-static){transform:translateX(3px);}
+.btn-orange{background:var(--orange-500);color:#fff;box-shadow:0 1px 2px rgba(196,84,10,.2), 0 8px 20px -6px rgba(249,117,22,.5);}
+.btn-orange:hover{background:var(--orange-600);box-shadow:0 1px 2px rgba(196,84,10,.24), 0 12px 26px -6px rgba(249,117,22,.55);}
+.btn-ghost-light{border-color:rgba(255,255,255,.3);color:#fff;background:rgba(255,255,255,.06);backdrop-filter:blur(4px);}
+.btn-ghost-light:hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.55);}
+.btn-navy{background:var(--navy-900);color:#fff;}
+.btn-navy:hover{background:var(--navy-800);}
+.btn-outline-navy{border-color:var(--gray-300);color:var(--navy-900);background:#fff;}
+.btn-outline-navy:hover{border-color:var(--navy-900);background:var(--navy-050);}
+.btn-block{width:100%;}
+.btn-sm{padding:10px 18px;font-size:13.5px;}
+
+/* Text link with arrow */
+.link-arrow{
+  display:inline-flex;align-items:center;gap:7px;font-family:var(--font-display);
+  font-weight:600;font-size:14px;color:var(--navy-900);
+}
+.link-arrow svg{width:14px;height:14px;transition:transform .2s var(--ease);}
+.link-arrow:hover{color:var(--orange-600);}
+.link-arrow:hover svg{transform:translateX(3px);}
+.link-arrow--light{color:#fff;}
+.link-arrow--light:hover{color:var(--orange-400);}
+
+/* ============================================================
+   Utility bar + nav
+   ============================================================ */
+.utility-bar{background:var(--navy-950);color:#b9c6dc;font-size:12.5px;}
+.utility-bar .container{display:flex;justify-content:flex-end;align-items:center;gap:20px;height:38px;}
+.utility-bar a{opacity:.85;transition:opacity .15s, color .15s;}
+.utility-bar a:hover{opacity:1;color:var(--orange-400);}
+.utility-bar .divider{width:1px;height:11px;background:rgba(255,255,255,.16);}
+.utility-bar .lang{font-weight:600;color:#fff;opacity:.9;}
+
+.navbar{
+  position:sticky;top:0;z-index:60;background:rgba(255,255,255,.88);
+  backdrop-filter:saturate(180%) blur(14px);
+  border-bottom:1px solid var(--gray-200);
+  transition:box-shadow .25s var(--ease), background .25s var(--ease);
+}
+.navbar.is-stuck{box-shadow:0 1px 0 var(--gray-200), 0 12px 30px -18px rgba(6,22,48,.4);background:rgba(255,255,255,.96);}
+.navbar .container{display:flex;align-items:center;justify-content:space-between;height:74px;gap:24px;}
+.brand{display:flex;align-items:center;gap:12px;}
+.brand-mark{height:44px;width:auto;flex-shrink:0;}
+.brand-text .l1{font-family:var(--font-display);font-weight:600;font-size:13.5px;color:var(--navy-900);display:block;line-height:1.3;letter-spacing:-.01em;}
+.nav-links{display:flex;align-items:center;gap:4px;}
+.nav-links a{
+  font-size:14.5px;font-weight:500;color:var(--gray-700);padding:8px 14px;border-radius:var(--r-xs);
+  transition:color .15s, background .15s;
+}
+.nav-links a:hover{color:var(--navy-900);background:var(--navy-050);}
+.nav-cta{display:flex;align-items:center;gap:12px;}
+.menu-toggle{display:none;background:none;border:1.5px solid var(--gray-200);border-radius:var(--r-xs);padding:8px;line-height:0;}
+.menu-toggle svg{width:22px;height:22px;color:var(--navy-900);}
+.mobile-menu{
+  display:flex;position:fixed;top:0;right:0;bottom:0;width:min(320px,84vw);z-index:100;
+  background:#fff;box-shadow:-12px 0 40px rgba(6,22,48,.22);
+  padding:22px;flex-direction:column;gap:2px;transform:translateX(100%);
+  transition:transform .3s var(--ease);visibility:hidden;overflow-y:auto;
+}
+.mobile-menu.open{transform:translateX(0);visibility:visible;}
+.mobile-menu a{padding:14px 6px;font-size:15px;font-weight:500;color:var(--navy-900);border-bottom:1px solid var(--gray-100);}
+.mobile-menu .btn{margin-top:20px;}
+.mobile-menu-close{align-self:flex-end;background:none;border:none;padding:6px;line-height:0;}
+.mobile-menu-close svg{width:24px;height:24px;color:var(--navy-900);}
+.menu-scrim{
+  position:fixed;inset:0;background:rgba(6,22,48,.5);z-index:90;backdrop-filter:blur(2px);
+  opacity:0;visibility:hidden;transition:opacity .3s var(--ease), visibility .3s;
+}
+.menu-scrim.open{opacity:1;visibility:visible;}
+
+/* ============================================================
+   Hero
+   ============================================================ */
+.hero{position:relative;color:#fff;overflow:hidden;background:var(--navy-900);isolation:isolate;}
+.hero-bg{
+  position:absolute;inset:0;background-size:cover;background-position:center 38%;
+  transform:scale(1.04);
+}
+.hero-scrim{
+  position:absolute;inset:0;
+  background:
+    linear-gradient(180deg, rgba(6,18,40,.86) 0%, rgba(6,18,40,.62) 46%, rgba(6,18,40,.92) 100%),
+    radial-gradient(80% 60% at 50% 40%, rgba(29,74,134,.35), transparent 70%);
+}
+.hero-grid{
+  position:absolute;inset:0;opacity:.4;
+  background-image:linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),
+                   linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+  background-size:76px 76px;
+  mask-image:radial-gradient(75% 60% at 50% 45%, #000 20%, transparent 100%);
+}
+.hero-content{position:relative;z-index:2;padding:112px 0 96px;}
+.hero-inner{max-width:720px;margin:0 auto;text-align:center;display:flex;flex-direction:column;align-items:center;}
+.hero h1{
+  font-size:clamp(38px,5.2vw,60px);font-weight:600;color:#fff;margin-top:22px;
+  letter-spacing:-.03em;line-height:1.08;
+}
+.hero h1 em{font-family:var(--font-serif);font-style:italic;font-weight:400;color:var(--orange-400);letter-spacing:-.01em;}
+.hero p.lead{margin-top:22px;font-size:17px;line-height:1.7;color:#cfd9ec;max-width:560px;}
+.hero-ctas{display:flex;gap:12px;margin-top:34px;flex-wrap:wrap;justify-content:center;}
+
+/* Hero base strip — trust signals sitting on the hero edge */
+.hero-strip{
+  position:relative;z-index:2;border-top:1px solid rgba(255,255,255,.12);
+  background:rgba(6,18,40,.5);backdrop-filter:blur(6px);
+}
+.hero-strip .container{display:grid;grid-template-columns:repeat(4,1fr);}
+.hero-stat{padding:24px 26px;border-left:1px solid rgba(255,255,255,.1);}
+.hero-stat:first-child{border-left:none;padding-left:0;}
+.hero-stat dt{font-size:12.5px;color:#93a4c2;letter-spacing:.02em;}
+.hero-stat dd{margin:4px 0 0;font-family:var(--font-display);font-weight:600;font-size:15px;color:#fff;letter-spacing:-.01em;}
+
+/* ============================================================
+   Mission / Vision
+   ============================================================ */
+.mv-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.mv-card{
+  background:#fff;border:1px solid var(--gray-200);border-radius:var(--r-lg);
+  padding:34px;box-shadow:var(--shadow-xs);position:relative;overflow:hidden;
+}
+.mv-card::before{content:"";position:absolute;top:0;left:0;width:3px;height:100%;background:var(--navy-900);}
+.mv-card.vision::before{background:var(--orange-500);}
+.mv-card .icn{
+  width:40px;height:40px;border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;
+  margin-bottom:20px;background:var(--navy-050);color:var(--navy-900);
+}
+.mv-card.vision .icn{background:var(--orange-050);color:var(--orange-600);}
+.mv-card .icn svg{width:19px;height:19px;}
+.mv-card h3{font-size:19px;font-weight:600;margin-bottom:10px;}
+.mv-card p{color:var(--gray-500);font-size:15px;line-height:1.7;}
+
+/* ============================================================
+   Ecosystem
+   ============================================================ */
+.ecosystem{background:var(--navy-900);color:#fff;position:relative;overflow:hidden;}
+.ecosystem::before{
+  content:"";position:absolute;inset:0;
+  background-image:radial-gradient(circle at 16% 24%, rgba(249,117,22,.16), transparent 46%),
+                   radial-gradient(circle at 86% 76%, rgba(255,255,255,.06), transparent 42%);
+}
+.eco-grid{position:relative;display:grid;grid-template-columns:.95fr 1.05fr;gap:64px;align-items:center;}
+.eco-copy h2{color:#fff;font-size:clamp(28px,3vw,38px);margin-top:16px;font-weight:600;}
+.eco-copy p{color:#b9c6dc;margin-top:16px;font-size:16px;max-width:460px;line-height:1.7;}
+.eco-copy .btn{margin-top:30px;}
+
+.wheel-wrap{position:relative;width:100%;max-width:440px;aspect-ratio:1/1;margin:0 auto;}
+.wheel-ring{position:absolute;inset:9%;border-radius:50%;border:1.5px dashed rgba(249,117,22,.4);}
+.wheel-ring::before{content:"";position:absolute;inset:-1px;border-radius:50%;border:1px solid rgba(255,255,255,.1);}
+.wheel-center{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:33%;aspect-ratio:1/1;border-radius:50%;
+  background:radial-gradient(circle at 34% 28%, var(--navy-700), var(--navy-950));
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  box-shadow:0 0 0 8px rgba(255,255,255,.04), 0 20px 40px rgba(0,0,0,.4);text-align:center;
+}
+.wheel-center .mark{width:28%;margin-bottom:4px;}
+.wheel-center span{font-family:var(--font-display);font-weight:600;font-size:clamp(14px,2.2vw,19px);letter-spacing:.08em;}
+.wheel-node{position:absolute;width:132px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:9px;transform:translate(-50%,-50%);}
+.wheel-node .node-icon{
+  width:48px;height:48px;border-radius:var(--r-md);background:#fff;color:var(--navy-900);
+  display:flex;align-items:center;justify-content:center;box-shadow:0 12px 24px -8px rgba(0,0,0,.5);
+}
+.wheel-node .node-icon svg{width:21px;height:21px;}
+.wheel-node span{font-size:12.5px;font-weight:600;color:#e6ecf7;line-height:1.35;}
+.wheel-node.n-top{top:2%;left:50%;}
+.wheel-node.n-right{top:50%;left:98%;}
+.wheel-node.n-bottom{top:98%;left:50%;}
+.wheel-node.n-left{top:50%;left:2%;}
+
+/* ============================================================
+   Journey
+   ============================================================ */
+.journey-track{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;position:relative;}
+.journey-track::before{
+  content:"";position:absolute;top:25px;left:7%;right:7%;height:1.5px;
+  background:repeating-linear-gradient(90deg, var(--gray-300) 0 6px, transparent 6px 12px);
+}
+.journey-step{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 4px;}
+.journey-step .dot{
+  width:52px;height:52px;border-radius:50%;background:#fff;border:1.5px solid var(--gray-300);
+  display:flex;align-items:center;justify-content:center;color:var(--navy-900);margin-bottom:16px;
+  transition:border-color .2s var(--ease), color .2s var(--ease), transform .2s var(--ease);
+}
+.journey-step .dot svg{width:21px;height:21px;}
+.journey-step:hover .dot{border-color:var(--orange-500);color:var(--orange-600);transform:translateY(-2px);}
+.journey-step h5{font-size:14px;font-weight:600;}
+.journey-step p{font-size:12.5px;color:var(--gray-500);margin-top:4px;line-height:1.5;}
+
+/* ============================================================
+   Services — signature card
+   ============================================================ */
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+.svc-card{
+  position:relative;display:flex;flex-direction:column;border-radius:var(--r-md);
+  transition:transform .25s var(--ease);
+}
+.svc-card:hover{transform:translateY(-5px);}
+.svc-cap{
+  position:relative;height:104px;border-radius:var(--r-md) var(--r-md) 0 0;padding:18px 20px;overflow:hidden;
+  background:linear-gradient(145deg, var(--navy-950) 0%, var(--navy-700) 100%);
+}
+.svc-cap::after{
+  content:"";position:absolute;inset:0;opacity:.5;
+  background-image:radial-gradient(circle at 88% 10%, rgba(255,255,255,.14), transparent 55%);
+}
+.svc-card.warm .svc-cap{background:linear-gradient(145deg, var(--orange-700) 0%, var(--orange-500) 100%);}
+.svc-cap-icon{
+  position:relative;z-index:1;width:42px;height:42px;border-radius:var(--r-sm);
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  transition:background .25s var(--ease), transform .25s var(--ease);
+}
+.svc-card:hover .svc-cap-icon{background:rgba(255,255,255,.2);transform:translateY(-2px);}
+.svc-cap-icon svg{width:20px;height:20px;}
+.svc-cap-num{
+  position:absolute;top:10px;right:20px;z-index:1;
+  font-family:var(--font-serif);font-style:italic;font-weight:400;font-size:32px;
+  color:rgba(255,255,255,.3);letter-spacing:.02em;
+}
+.svc-panel{
+  position:relative;z-index:2;margin-top:-16px;flex:1;display:flex;flex-direction:column;
+  background:#fff;border:1px solid var(--gray-200);border-radius:var(--r-md);
+  box-shadow:var(--shadow-sm);padding:22px 22px 24px;
+  transition:box-shadow .25s var(--ease), border-color .25s var(--ease);
+}
+.svc-card:hover .svc-panel{box-shadow:var(--shadow-md);border-color:var(--gray-300);}
+.svc-panel h3{font-family:var(--font-serif);font-weight:600;font-size:20px;letter-spacing:0;line-height:1.25;}
+.svc-tag{color:var(--orange-600);font-weight:600;font-size:13.5px;line-height:1.5;margin-top:8px;}
+.svc-desc{color:var(--gray-500);font-size:13.8px;line-height:1.65;margin-top:10px;flex:1;}
+.svc-foot{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  margin-top:18px;padding-top:16px;border-top:1px solid var(--gray-100);
+}
+.svc-owner{font-size:11px;font-weight:600;letter-spacing:.04em;color:var(--gray-400);text-transform:uppercase;}
+.svc-go{
+  width:32px;height:32px;border-radius:50%;border:1.5px solid var(--gray-200);flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;color:var(--navy-900);
+  transition:background .2s var(--ease), border-color .2s var(--ease), color .2s var(--ease);
+}
+.svc-go svg{width:14px;height:14px;transition:transform .2s var(--ease);}
+.svc-card:hover .svc-go{background:var(--orange-500);border-color:var(--orange-500);color:#fff;}
+.svc-card:hover .svc-go svg{transform:translateX(2px);}
+
+/* ============================================================
+   Appointment
+   ============================================================ */
+.appointment{background:var(--navy-950);color:#fff;position:relative;overflow:hidden;}
+.appointment::before{
+  content:"";position:absolute;inset:0;
+  background-image:radial-gradient(circle at 8% 10%, rgba(249,117,22,.2), transparent 40%),
+                   radial-gradient(circle at 92% 90%, rgba(29,74,134,.5), transparent 45%);
+}
+.appointment .container{position:relative;z-index:1;}
+.appt-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
+.appt-copy h2{color:#fff;font-size:clamp(28px,3vw,38px);margin-top:16px;font-weight:600;}
+.appt-copy > p{color:#b9c6dc;margin-top:16px;font-size:16px;max-width:440px;line-height:1.7;}
+.appt-actions{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap;align-items:center;}
+.appt-meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:26px;}
+.appt-meta span{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:#8fa0bd;}
+.appt-meta svg{width:14px;height:14px;color:var(--orange-400);flex-shrink:0;}
+
+/* Booking card — the "ledger" of who you can meet */
+.appt-card{
+  background:#fff;border-radius:var(--r-lg);box-shadow:var(--shadow-lg);color:var(--gray-900);
+  overflow:hidden;
+}
+.appt-card-head{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:18px 24px;border-bottom:1px solid var(--gray-200);background:var(--mist);
+}
+.appt-card-head h3{font-size:14px;font-weight:600;}
+.appt-card-head .badge{
+  display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;letter-spacing:.04em;
+  text-transform:uppercase;color:var(--gray-500);background:#fff;border:1px solid var(--gray-200);
+  border-radius:999px;padding:5px 11px;
+}
+.appt-card-head .badge svg{width:11px;height:11px;}
+.appt-rows{padding:6px 0;}
+.appt-row{
+  display:flex;align-items:center;gap:14px;padding:14px 24px;position:relative;
+  transition:background .18s var(--ease);
+}
+.appt-row + .appt-row::before{
+  content:"";position:absolute;top:0;left:70px;right:24px;height:1px;background:var(--gray-100);
+}
+.appt-row:hover{background:var(--orange-050);}
+.appt-row .icn{
+  width:36px;height:36px;border-radius:var(--r-sm);background:var(--navy-050);color:var(--navy-800);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  transition:background .18s var(--ease), color .18s var(--ease);
+}
+.appt-row:hover .icn{background:var(--orange-500);color:#fff;}
+.appt-row .icn svg{width:17px;height:17px;}
+.appt-row h4{font-size:14px;font-weight:600;}
+.appt-row p{font-size:12.5px;color:var(--gray-500);margin-top:2px;line-height:1.45;}
+.appt-row .chev{width:15px;height:15px;color:var(--gray-300);margin-left:auto;flex-shrink:0;transition:transform .18s var(--ease), color .18s var(--ease);}
+.appt-row:hover .chev{color:var(--orange-500);transform:translateX(3px);}
+.appt-card-foot{
+  display:flex;align-items:center;gap:9px;padding:14px 24px;border-top:1px solid var(--gray-200);
+  background:var(--mist);font-size:12.5px;color:var(--gray-500);
+}
+.appt-card-foot svg{width:14px;height:14px;color:var(--gray-400);flex-shrink:0;}
+
+/* ============================================================
+   Impact
+   ============================================================ */
+.impact{background:var(--navy-900);color:#fff;}
+.impact-head{max-width:600px;}
+.impact-head h2{color:#fff;font-size:clamp(26px,2.8vw,36px);margin-top:16px;font-weight:600;}
+.impact-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  margin-top:48px;border-top:1px solid rgba(255,255,255,.12);border-left:1px solid rgba(255,255,255,.12);
+}
+.impact-item{
+  padding:32px 28px;border-right:1px solid rgba(255,255,255,.12);border-bottom:1px solid rgba(255,255,255,.12);
+  transition:background .2s var(--ease);
+}
+.impact-item:hover{background:rgba(255,255,255,.03);}
+.impact-item .num{
+  font-family:var(--font-display);font-weight:600;font-size:clamp(30px,3.4vw,42px);
+  color:var(--orange-500);letter-spacing:-.03em;line-height:1;
+}
+.impact-item .label{font-size:13.5px;color:#a8b7d0;margin-top:10px;line-height:1.45;}
+.impact-story{
+  margin-top:32px;font-family:var(--font-serif);font-style:italic;font-size:17px;color:#cfd9ec;max-width:640px;
+}
+
+/* ============================================================
+   Quote
+   ============================================================ */
+.quote-band{padding:88px 0;text-align:center;}
+.quote-band blockquote{
+  margin:0;font-family:var(--font-serif);font-weight:400;font-size:clamp(22px,2.8vw,32px);
+  color:var(--navy-900);max-width:800px;margin-inline:auto;line-height:1.4;letter-spacing:-.01em;
+}
+.quote-band .rule{width:36px;height:2px;background:var(--orange-500);margin:0 auto 28px;border-radius:2px;}
+.quote-band cite{
+  display:block;margin-top:24px;font-style:normal;font-family:var(--font-display);
+  font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gray-400);font-weight:600;
+}
+
+/* ============================================================
+   Connect
+   ============================================================ */
+.connect-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:center;}
+.connect-media{position:relative;border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow-md);min-height:420px;}
+.connect-media img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;}
+.connect-badge{
+  position:absolute;left:16px;bottom:16px;z-index:2;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);
+  border-radius:var(--r-sm);padding:12px 16px;box-shadow:var(--shadow-sm);max-width:calc(100% - 32px);
+}
+.connect-badge strong{display:block;font-family:var(--font-display);color:var(--navy-900);font-size:13.5px;font-weight:600;}
+.connect-badge span{font-size:12px;color:var(--gray-500);}
+.connect-copy h2{font-size:clamp(26px,2.8vw,36px);margin-top:16px;font-weight:600;}
+.connect-copy > p{color:var(--gray-500);margin-top:16px;font-size:16px;max-width:460px;line-height:1.7;}
+.connect-list{margin-top:12px;}
+.connect-item{display:flex;gap:16px;align-items:center;padding:20px 0;border-bottom:1px solid var(--gray-200);}
+.connect-item:last-child{border-bottom:none;}
+.connect-item .icn{
+  width:40px;height:40px;border-radius:var(--r-sm);background:var(--orange-050);color:var(--orange-600);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .2s var(--ease), color .2s var(--ease);
+}
+.connect-item:hover .icn{background:var(--orange-500);color:#fff;}
+.connect-item .icn svg{width:18px;height:18px;}
+.connect-item h4{font-size:15px;font-weight:600;}
+.connect-item p{font-size:13.5px;color:var(--gray-500);margin-top:3px;line-height:1.55;}
+.connect-item .svc-go{margin-left:auto;}
+.connect-item:hover .svc-go{background:var(--orange-500);border-color:var(--orange-500);color:#fff;}
+
+/* ============================================================
+   Resources ticker
+   ============================================================ */
+.util-strip{background:var(--navy-950);}
+.util-ticker{display:flex;}
+.ticker-item{
+  flex:1;display:flex;align-items:center;gap:13px;padding:24px 20px;
+  border-left:1px solid rgba(255,255,255,.1);transition:background .18s var(--ease);
+}
+.ticker-item:first-child{border-left:none;padding-left:0;}
+.ticker-item:last-child{padding-right:0;}
+.ticker-item:hover{background:rgba(255,255,255,.04);}
+.ticker-item .icn{
+  width:38px;height:38px;border-radius:var(--r-sm);background:rgba(249,117,22,.14);color:var(--orange-400);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.ticker-item .icn svg{width:17px;height:17px;}
+.ticker-text h5{color:#fff;font-size:13.5px;font-weight:600;}
+.ticker-text span{font-size:12px;color:#8697b6;display:block;margin-top:2px;line-height:1.4;}
+.ticker-item .chev{width:15px;height:15px;color:#5d6f96;margin-left:auto;flex-shrink:0;transition:transform .18s var(--ease), color .18s var(--ease);}
+.ticker-item:hover .chev{transform:translateX(3px);color:var(--orange-400);}
+
+/* ============================================================
+   Footer
+   ============================================================ */
+footer{background:var(--navy-950);color:#b9c6dc;padding-top:72px;}
+.foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:48px;padding-bottom:48px;border-bottom:1px solid rgba(255,255,255,.1);}
+.foot-brand{display:flex;gap:12px;margin-bottom:18px;}
+.foot-brand .brand-mark{width:40px;height:40px;}
+.foot-brand h4{color:#fff;font-size:14px;}
+.foot-brand span{font-size:11.5px;color:#8697b6;}
+.foot-col p.desc{font-size:13.5px;line-height:1.75;color:#a2b1cb;max-width:290px;}
+.foot-social{display:flex;gap:8px;margin-top:20px;}
+.foot-social a{
+  width:34px;height:34px;border-radius:var(--r-xs);background:rgba(255,255,255,.07);
+  display:flex;align-items:center;justify-content:center;transition:background .18s var(--ease), transform .18s var(--ease);
+}
+.foot-social a:hover{background:var(--orange-500);transform:translateY(-2px);}
+.foot-social svg{width:15px;height:15px;}
+.foot-col h5{color:#fff;font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:18px;}
+.foot-col ul{display:flex;flex-direction:column;gap:11px;}
+.foot-col a{font-size:13.5px;color:#a2b1cb;transition:color .15s;}
+.foot-col a:hover{color:var(--orange-400);}
+.foot-contact li{display:flex;gap:10px;font-size:13.5px;color:#a2b1cb;align-items:flex-start;line-height:1.55;}
+.foot-contact svg{width:15px;height:15px;color:var(--orange-400);flex-shrink:0;margin-top:3px;}
+.foot-bottom{display:flex;justify-content:space-between;align-items:center;padding:22px 0;font-size:12.5px;color:#7d8dab;flex-wrap:wrap;gap:10px;}
+.foot-bottom a{color:#7d8dab;}
+.foot-bottom a:hover{color:var(--orange-400);}
+
+/* ============================================================
+   Reveal on scroll
+   ============================================================ */
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s var(--ease), transform .6s var(--ease);}
+.reveal.in{opacity:1;transform:none;}
+
+/* ============================================================
+   Responsive
+   ============================================================ */
+@media(max-width:1080px){
+  .eco-grid{grid-template-columns:1fr;gap:48px;}
+  .appt-grid{grid-template-columns:1fr;gap:40px;}
+  .connect-grid{grid-template-columns:1fr;gap:32px;}
+  .connect-media{min-height:280px;}
+  .foot-grid{grid-template-columns:1fr 1fr;gap:36px;}
+}
+@media(max-width:960px){
+  .nav-links{display:none;}
+  .menu-toggle{display:flex;}
+  .nav-cta .btn-orange{display:none;}
+  .services-grid{grid-template-columns:repeat(2,1fr);}
+  .impact-grid{grid-template-columns:repeat(2,1fr);}
+  .journey-track{grid-template-columns:repeat(4,1fr);row-gap:36px;}
+  .journey-track::before{display:none;}
+  .hero-strip .container{grid-template-columns:repeat(2,1fr);}
+  .hero-stat{padding:20px 22px;}
+  .hero-stat:nth-child(odd){border-left:none;padding-left:0;}
+  .hero-stat:nth-child(n+3){border-top:1px solid rgba(255,255,255,.1);}
+}
+@media(max-width:760px){
+  .container{padding:0 22px;}
+  .section{padding:64px 0;}
+  .section--tight{padding:52px 0;}
+  .section-head{margin-bottom:36px;}
+  .hero-content{padding:72px 0 60px;}
+  .hero-ctas .btn{flex:1 1 auto;}
+  .mv-grid{grid-template-columns:1fr;}
+  .services-grid{grid-template-columns:1fr;}
+  .impact-grid{grid-template-columns:1fr;}
+  .journey-track{grid-template-columns:repeat(2,1fr);}
+  .quote-band{padding:64px 0;}
+  .util-ticker{flex-direction:column;}
+  .ticker-item{border-left:none;padding:18px 0;border-top:1px solid rgba(255,255,255,.1);}
+  .ticker-item:first-child{border-top:none;}
+  .foot-grid{grid-template-columns:1fr;gap:32px;}
+  .utility-bar .container{justify-content:center;}
+  .wheel-ring{display:none;}
+  .wheel-wrap{max-width:340px;aspect-ratio:auto;}
+  .wheel-center{position:static;transform:none;width:120px;margin:0 auto 24px;box-shadow:none;}
+  .wheel-node{position:static !important;transform:none !important;width:auto;flex-direction:row;text-align:left;gap:14px;margin-bottom:14px;}
+  .wheel-node .node-icon{width:42px;height:42px;flex-shrink:0;}
+  .appt-row{padding:14px 18px;}
+  .appt-row + .appt-row::before{left:60px;right:18px;}
+  .appt-card-head,.appt-card-foot{padding:14px 18px;}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto;}
+  *,*::before,*::after{animation-duration:.001ms !important;transition-duration:.001ms !important;}
+  .reveal{opacity:1;transform:none;}
+}
+</style>
+<style id="seec-team">
+.team-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:20px;}
+.team-card{background:#fff;border:1px solid var(--gray-200);border-radius:var(--r-md);
+  padding:26px 22px 22px;display:flex;flex-direction:column;box-shadow:var(--shadow-xs);
+  transition:transform .22s var(--ease), box-shadow .22s var(--ease), border-color .22s var(--ease);}
+.team-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);border-color:var(--gray-300);}
+.team-av{width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-serif);font-size:25px;font-weight:600;color:#fff;
+  background:linear-gradient(145deg,var(--navy-950),var(--navy-700));margin-bottom:18px;}
+.team-card:nth-child(even) .team-av{background:linear-gradient(145deg,var(--orange-700),var(--orange-500));}
+.team-cat{font-family:var(--font-display);font-size:10.5px;font-weight:600;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--orange-600);}
+.team-card h3{font-size:16.5px;font-weight:600;margin-top:9px;letter-spacing:-.01em;}
+.team-card p{font-size:13px;color:var(--gray-500);margin-top:5px;flex:1;line-height:1.55;}
+.team-card .link-arrow{margin-top:18px;padding-top:15px;border-top:1px solid var(--gray-100);font-size:13px;}
+@media(max-width:1080px){.team-grid{grid-template-columns:repeat(3,1fr);}}
+@media(max-width:760px){.team-grid{grid-template-columns:1fr;}}
+</style>
+<style id="seec-pages">
+/* ============================================================
+   SEEC — shared page extensions (subpages)
+   Forms, page heroes, milestone strip, notices, routing cards
+   ============================================================ */
+
+/* --- Page hero (shorter variant of homepage hero) --- */
+.page-hero .hero-content{padding:92px 0 76px;}
+.page-hero .hero-inner{max-width:780px;}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;padding:7px 16px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.07);backdrop-filter:blur(4px);
+  font-family:var(--font-display);font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#fdd9bd;
+  margin-bottom:22px;}
+.hero-badge .dot-pulse{width:7px;height:7px;border-radius:50%;background:var(--orange-400);box-shadow:0 0 0 0 rgba(249,117,22,.55);animation:pulse 2.2s infinite;}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(249,117,22,.55);}70%{box-shadow:0 0 0 9px rgba(249,117,22,0);}100%{box-shadow:0 0 0 0 rgba(249,117,22,0);}}
+@media(prefers-reduced-motion:reduce){.hero-badge .dot-pulse{animation:none;}}
+
+/* --- Milestone strip (first-year journey) --- */
+.milestones{background:var(--navy-950);border-top:1px solid rgba(255,255,255,.08);position:relative;z-index:2;}
+.milestones .container{display:grid;grid-template-columns:repeat(7,1fr);padding-block:22px;gap:6px;}
+.mile{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;}
+.mile .m-num{
+  width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  border:1.5px solid rgba(255,255,255,.28);color:#cfd9ec;font-family:var(--font-display);font-size:12.5px;font-weight:600;
+  transition:border-color .2s var(--ease), color .2s var(--ease), background .2s var(--ease);}
+.mile span{font-size:11.5px;color:#93a4c2;letter-spacing:.02em;line-height:1.3;}
+.mile:hover .m-num{border-color:var(--orange-400);color:#fff;background:rgba(249,117,22,.16);}
+@media(max-width:900px){.milestones .container{grid-template-columns:repeat(4,1fr);row-gap:18px;}}
+@media(max-width:560px){.milestones .container{grid-template-columns:repeat(2,1fr);}}
+
+/* --- Forms --- */
+.form-shell{background:#fff;border:1px solid var(--gray-200);border-radius:var(--r-lg);box-shadow:var(--shadow-md);overflow:hidden;}
+.form-head{
+  padding:26px 34px;background:linear-gradient(135deg,var(--navy-950),var(--navy-800));color:#fff;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+.form-head h3{color:#fff;font-size:19px;font-weight:600;}
+.form-head p{color:#b9c6dc;font-size:13.5px;margin-top:4px;}
+.form-head .badge{
+  display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border-radius:999px;
+  background:rgba(249,117,22,.16);border:1px solid rgba(249,117,22,.42);color:#ffc79a;
+  font-family:var(--font-display);font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;}
+.form-head .badge svg{width:13px;height:13px;}
+.form-body{padding:34px;}
+.f-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px 22px;}
+.f-field{display:flex;flex-direction:column;gap:7px;}
+.f-field.full{grid-column:1 / -1;}
+.f-field label{font-family:var(--font-display);font-size:13px;font-weight:600;color:var(--navy-900);letter-spacing:.01em;}
+.req{color:var(--orange-600);font-weight:700;}
+.opt-tag{font-family:var(--font-body);font-weight:500;font-size:11.5px;color:var(--gray-400);letter-spacing:.02em;}
+.f-field input,.f-field select,.f-field textarea{
+  font-family:var(--font-body);font-size:14.5px;color:var(--gray-900);
+  padding:12px 14px;border:1.5px solid var(--gray-300);border-radius:var(--r-sm);background:#fff;
+  transition:border-color .18s var(--ease), box-shadow .18s var(--ease);width:100%;}
+.f-field select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%236a7688' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:40px;}
+.f-field textarea{min-height:110px;resize:vertical;line-height:1.6;}
+.f-field input:hover,.f-field select:hover,.f-field textarea:hover{border-color:var(--gray-400);}
+.f-field input:focus,.f-field select:focus,.f-field textarea:focus{outline:none;border-color:var(--orange-500);box-shadow:0 0 0 3.5px var(--orange-100);}
+.f-hint{font-size:12.5px;color:var(--gray-500);line-height:1.5;}
+.f-check{display:flex;gap:12px;align-items:flex-start;padding:16px 18px;background:var(--mist);border:1px solid var(--gray-200);border-radius:var(--r-sm);}
+.f-check input{width:18px;height:18px;margin-top:2px;accent-color:var(--orange-500);flex-shrink:0;}
+.f-check span{font-size:13.5px;color:var(--gray-700);line-height:1.6;}
+.f-actions{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:30px;flex-wrap:wrap;}
+.f-actions .meta{font-size:12.5px;color:var(--gray-500);display:flex;align-items:center;gap:8px;}
+.f-actions .meta svg{width:15px;height:15px;color:var(--navy-700);flex-shrink:0;}
+.f-section-rule{grid-column:1 / -1;display:flex;align-items:center;gap:14px;margin-top:8px;}
+.f-section-rule h4{font-family:var(--font-display);font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--navy-700);white-space:nowrap;}
+.f-section-rule::after{content:"";flex:1;height:1px;background:var(--gray-200);}
+.is-hidden{display:none !important;}
+
+/* --- Conditional block --- */
+.cond-block{grid-column:1 / -1;border:1.5px dashed var(--gray-300);border-radius:var(--r-md);padding:20px;background:var(--orange-050);}
+.cond-block .f-grid{gap:16px 20px;}
+.cond-note{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;color:var(--gray-700);margin-bottom:14px;line-height:1.55;}
+.cond-note svg{width:15px;height:15px;color:var(--orange-600);flex-shrink:0;margin-top:1px;}
+
+/* --- Routing preview card --- */
+.route-card{background:var(--navy-950);color:#fff;border-radius:var(--r-md);padding:22px 24px;position:sticky;top:96px;}
+.route-card h4{color:#fff;font-size:15px;font-weight:600;display:flex;align-items:center;gap:9px;}
+.route-card h4 svg{width:16px;height:16px;color:var(--orange-400);}
+.route-owner{
+  margin-top:14px;padding:13px 15px;border-radius:var(--r-sm);background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.12);}
+.route-owner .lbl{font-size:10.5px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:#93a4c2;font-family:var(--font-display);}
+.route-owner .val{margin-top:5px;font-family:var(--font-display);font-weight:600;font-size:15px;color:#fff;line-height:1.4;}
+.route-msg{margin-top:14px;font-size:13px;color:#b9c6dc;line-height:1.65;border-left:2.5px solid var(--orange-500);padding-left:13px;}
+.route-steps{margin-top:18px;display:flex;flex-direction:column;gap:0;}
+.route-step{display:flex;gap:12px;position:relative;padding-bottom:16px;}
+.route-step:last-child{padding-bottom:0;}
+.route-step::before{content:"";position:absolute;left:10px;top:24px;bottom:2px;width:1.5px;background:rgba(255,255,255,.14);}
+.route-step:last-child::before{display:none;}
+.route-step .n{
+  width:21px;height:21px;border-radius:50%;background:rgba(249,117,22,.18);border:1px solid rgba(249,117,22,.5);
+  color:#ffc79a;font-size:10.5px;font-weight:700;display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-display);flex-shrink:0;z-index:1;}
+.route-step p{font-size:12.5px;color:#b9c6dc;line-height:1.55;padding-top:2px;}
+.route-step p strong{color:#fff;font-weight:600;}
+
+/* --- Notices --- */
+.notice{display:flex;gap:13px;align-items:flex-start;padding:16px 18px;border-radius:var(--r-sm);font-size:13.5px;line-height:1.6;}
+.notice svg{width:17px;height:17px;flex-shrink:0;margin-top:1px;}
+.notice-info{background:var(--navy-050);border:1px solid var(--navy-100);color:var(--gray-700);}
+.notice-info svg{color:var(--navy-700);}
+.notice-warm{background:var(--orange-050);border:1px solid var(--orange-100);color:var(--gray-700);}
+.notice-warm svg{color:var(--orange-600);}
+.notice-danger{background:#fdecec;border:1px solid #f6c9c9;color:#7a2222;}
+.notice-danger svg{color:#c23b3b;}
+.notice a{font-weight:600;color:var(--navy-900);text-decoration:underline;text-underline-offset:2px;}
+
+/* --- Success panel --- */
+.success-panel{text-align:center;padding:64px 34px;}
+.success-panel .tick{
+  width:66px;height:66px;border-radius:50%;margin:0 auto 22px;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(145deg,var(--orange-700),var(--orange-500));color:#fff;box-shadow:0 14px 30px -10px rgba(249,117,22,.55);}
+.success-panel .tick svg{width:30px;height:30px;}
+.success-panel h3{font-size:23px;font-weight:600;}
+.success-panel p{margin-top:12px;color:var(--gray-500);font-size:15px;max-width:460px;margin-inline:auto;line-height:1.7;}
+.success-panel .ref{
+  display:inline-block;margin-top:18px;padding:9px 18px;border-radius:999px;background:var(--navy-050);
+  font-family:var(--font-display);font-weight:600;font-size:13.5px;color:var(--navy-900);letter-spacing:.04em;}
+.success-panel .btn{margin-top:26px;}
+
+/* --- Split layout: form + aside --- */
+.form-layout{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:34px;align-items:start;}
+@media(max-width:1020px){.form-layout{grid-template-columns:1fr;}.route-card{position:static;}}
+@media(max-width:760px){
+  .f-grid{grid-template-columns:1fr;}
+  .form-body{padding:24px 20px;}
+  .form-head{padding:22px 20px;}
+}
+
+/* --- Info cards row (roles / concern types) --- */
+.info-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.info-card{
+  background:#fff;border:1px solid var(--gray-200);border-radius:var(--r-md);padding:26px 24px;box-shadow:var(--shadow-xs);
+  transition:transform .22s var(--ease), box-shadow .22s var(--ease), border-color .22s var(--ease);}
+.info-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);border-color:var(--gray-300);}
+.info-card .icn{
+  width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(145deg,var(--navy-950),var(--navy-700));color:#fff;margin-bottom:16px;}
+.info-card:nth-child(even) .icn{background:linear-gradient(145deg,var(--orange-700),var(--orange-500));}
+.info-card .icn svg{width:21px;height:21px;}
+.info-card h3{font-size:16px;font-weight:600;}
+.info-card .tag{display:block;font-family:var(--font-display);font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--orange-600);margin-bottom:8px;}
+.info-card p{font-size:13.5px;color:var(--gray-500);margin-top:8px;line-height:1.65;}
+.info-cards.cols-4{grid-template-columns:repeat(4,1fr);}
+@media(max-width:1080px){.info-cards.cols-4{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:900px){.info-cards{grid-template-columns:1fr;}}
+@media(max-width:640px){.info-cards.cols-4{grid-template-columns:1fr;}}
+
+/* --- CTA chips band --- */
+.chip-band{display:flex;flex-wrap:wrap;gap:12px;}
+.chip{
+  display:inline-flex;align-items:center;gap:9px;padding:12px 20px;border-radius:999px;
+  border:1.5px solid var(--gray-300);background:#fff;color:var(--navy-900);
+  font-family:var(--font-display);font-weight:600;font-size:13.5px;
+  transition:border-color .2s var(--ease), background .2s var(--ease), transform .2s var(--ease);}
+.chip svg{width:15px;height:15px;color:var(--orange-600);}
+.chip:hover{border-color:var(--orange-500);background:var(--orange-050);transform:translateY(-2px);}
+
+/* --- CTA rows (used across First-Year Experience pages and any future service listing) --- */
+.cta-rows{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+.cta-row-card{
+  display:flex;gap:15px;align-items:flex-start;background:#fff;border:1px solid var(--gray-200);
+  border-radius:var(--r-md);padding:20px;box-shadow:var(--shadow-xs);
+  transition:transform .2s var(--ease), box-shadow .2s var(--ease), border-color .2s var(--ease);}
+.cta-row-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md);border-color:var(--gray-300);}
+.cta-row-card .icn{width:40px;height:40px;border-radius:11px;background:var(--orange-050);color:var(--orange-600);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.cta-row-card .icn svg{width:19px;height:19px;}
+.cta-row-card h4{font-size:14.5px;font-weight:600;}
+.cta-row-card p{font-size:12.5px;color:var(--gray-500);margin-top:5px;line-height:1.55;}
+.cta-row-card .pill{display:inline-flex;margin-top:8px;font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-family:var(--font-display);color:var(--navy-700);background:var(--navy-050);border-radius:999px;padding:3px 9px;}
+@media(max-width:900px){.cta-rows{grid-template-columns:1fr;}}
+</style>
+
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ============ Utility bar ============ -->
+<div class="utility-bar">
+  <div class="container">
+    <a href="#">Students</a>
+    <span class="divider"></span>
+    <a href="#">Parents</a>
+    <span class="divider"></span>
+    <a href="#">Faculty &amp; Staff</a>
+    <span class="divider"></span>
+    <a href="#footer">Contact us</a>
+    <span class="divider"></span>
+    <a href="#" class="lang" lang="ar">العربية</a>
+  </div>
+</div>
+
+<!-- ============ Navbar ============ -->
+<nav class="navbar" id="navbar" aria-label="Main">
+  <div class="container">
+    <a href="index.html" class="brand" aria-label="SEEC home">
+      <img class="brand-mark" src="data:image/png;base64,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" alt="Prince Mohammad Bin Fahd University">
+      <span class="brand-text">
+        <span class="l1">Student Excellence &amp;<br>Empowerment Center</span>
+      </span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="first-year-experience.html">First Year</a>
+      <a href="student-affairs-in-numbers.html">Impact</a>
+      <a href="get-support.html">Get Support</a>
+      <a href="faculty-referral.html">Faculty</a>
+      <a href="parent-support.html">Parents</a>
+    </div>
+    <div class="nav-cta">
+      <a href="index.html#appointment" class="btn btn-orange btn-sm">
+        Schedule an appointment
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div class="menu-scrim" id="menuScrim"></div>
+<nav class="mobile-menu" id="mobileMenu" aria-label="Mobile">
+  <button class="mobile-menu-close" id="menuClose" aria-label="Close menu">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+  </button>
+  <a href="index.html">Home</a>
+  <a href="first-year-experience.html">First Year</a>
+  <a href="student-affairs-in-numbers.html">Impact</a>
+  <a href="get-support.html">Get Support</a>
+  <a href="faculty-referral.html">Faculty</a>
+  <a href="parent-support.html">Parents</a>
+  <a href="index.html#appointment" class="btn btn-orange btn-block">
+    Schedule an appointment
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+  </a>
+</nav>
+
+
+<style id="page-fye">
+/* topic cards */
+.fye-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;}
+.fye-card{
+  background:#fff;border:1px solid var(--gray-200);border-radius:var(--r-md);padding:0;overflow:hidden;
+  display:flex;flex-direction:column;text-align:left;cursor:pointer;box-shadow:var(--shadow-xs);
+  transition:transform .22s var(--ease), box-shadow .22s var(--ease), border-color .22s var(--ease);}
+.fye-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);border-color:var(--gray-300);}
+.fye-cap{height:62px;background:linear-gradient(145deg,var(--navy-950) 0%,var(--navy-700) 100%);display:flex;align-items:center;justify-content:space-between;padding:0 18px;}
+.fye-card.warm .fye-cap{background:linear-gradient(145deg,var(--orange-700) 0%,var(--orange-500) 100%);}
+.fye-cap .icn{width:34px;height:34px;border-radius:9px;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;color:#fff;}
+.fye-cap .icn svg{width:17px;height:17px;}
+.fye-cap .step{font-family:var(--font-serif);font-style:italic;font-size:19px;color:rgba(255,255,255,.4);}
+.fye-body{padding:18px;display:flex;flex-direction:column;flex:1;}
+.fye-body h3{font-size:15px;font-weight:600;}
+.fye-body p{font-size:12.5px;color:var(--gray-500);margin-top:7px;line-height:1.6;flex:1;}
+.fye-body .link-arrow{margin-top:14px;font-size:12.5px;}
+.fye-card.is-active{border-color:var(--orange-500);box-shadow:0 0 0 3px var(--orange-100), var(--shadow-md);}
+@media(max-width:1080px){.fye-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:600px){.fye-grid{grid-template-columns:1fr;}}
+
+/* detail panels */
+.fye-detail{margin-top:34px;}
+.detail-panel{
+  background:#fff;border:1px solid var(--gray-200);border-radius:var(--r-lg);box-shadow:var(--shadow-md);
+  overflow:hidden;}
+.detail-head{padding:26px 34px;background:linear-gradient(135deg,var(--navy-950),var(--navy-800));display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+.detail-head h3{color:#fff;font-size:19px;font-weight:600;}
+.detail-head .who{font-size:12.5px;color:#93a4c2;margin-top:4px;}
+.detail-body{padding:30px 34px;display:grid;grid-template-columns:1.4fr 1fr;gap:36px;}
+.detail-body .col h4{font-family:var(--font-display);font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--orange-600);margin-bottom:14px;display:flex;align-items:center;gap:9px;}
+.detail-body .col h4::before{content:"";width:18px;height:1.5px;background:currentColor;}
+.detail-list{display:flex;flex-direction:column;gap:11px;}
+.detail-list li{display:flex;gap:11px;align-items:flex-start;font-size:14px;color:var(--gray-700);line-height:1.6;}
+.detail-list li svg{width:16px;height:16px;color:var(--orange-500);flex-shrink:0;margin-top:3px;}
+.detail-list li a{color:var(--navy-800);font-weight:600;text-decoration:underline;text-underline-offset:2.5px;text-decoration-color:var(--gray-300);transition:text-decoration-color .18s var(--ease);}
+.detail-list li a:hover{text-decoration-color:var(--orange-500);}
+.detail-aside{background:var(--mist);border:1px solid var(--gray-200);border-radius:var(--r-md);padding:22px;}
+.detail-aside .lock{display:flex;align-items:center;gap:8px;font-family:var(--font-display);font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--navy-700);margin-bottom:12px;}
+.detail-aside .lock svg{width:14px;height:14px;}
+.detail-aside p{font-size:13px;color:var(--gray-500);line-height:1.65;}
+.detail-aside .btn{margin-top:16px;}
+@media(max-width:900px){.detail-body{grid-template-columns:1fr;padding:24px 20px;}.detail-head{padding:22px 20px;}}
+
+/* CTA rows: .cta-rows / .cta-row-card now live in the shared stylesheet */
+</style>
+
+<main id="main">
+
+<!-- ============ Hero ============ -->
+<header class="hero page-hero" id="overview">
+  <div class="hero-bg" style="background-image:url('https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1800&q=80');"></div>
+  <div class="hero-scrim"></div>
+  <div class="hero-grid" aria-hidden="true"></div>
+  <div class="container hero-content">
+    <div class="hero-inner">
+      <span class="hero-badge"><span class="dot-pulse" aria-hidden="true"></span>First-Year Experience Program</span>
+      <h1>Your <em>First Year</em> Starts Here.</h1>
+      <p class="lead">Everything you need to transition, connect, succeed, and plan your next step — one clear page for your whole first year at PMU.</p>
+      <div class="hero-ctas">
+        <a href="#topics" class="btn btn-orange">
+          Start my journey
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a href="#mentor-apply" class="btn btn-ghost-light">Apply to be a mentor</a>
+      </div>
+    </div>
+  </div>
+  <div class="milestones" aria-label="First-year milestones">
+    <div class="container">
+      <div class="mile"><span class="m-num">1</span><span>Accepted student</span></div>
+      <div class="mile"><span class="m-num">2</span><span>Orientation</span></div>
+      <div class="mile"><span class="m-num">3</span><span>First semester</span></div>
+      <div class="mile"><span class="m-num">4</span><span>Academic success</span></div>
+      <div class="mile"><span class="m-num">5</span><span>Leadership</span></div>
+      <div class="mile"><span class="m-num">6</span><span>Internship</span></div>
+      <div class="mile"><span class="m-num">7</span><span>Career ready</span></div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ Quick CTAs ============ -->
+<section class="section--tight section" id="quick">
+  <div class="container">
+    <div class="chip-band reveal" role="navigation" aria-label="Quick actions">
+      <a class="chip" href="#appointment-form"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Meet my advisor</a>
+      <a class="chip" href="#detail-fellow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/></svg>Meet my Peer Fellow</a>
+      <a class="chip" href="#appointment-form"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 2"/></svg>Book an appointment</a>
+      <a class="chip" href="#mentor-apply"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14.5L7 22l5-3 5 3-1.5-7.5"/></svg>Apply to be a mentor</a>
+      <a class="chip" href="#resources"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Download handbook</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Topic cards ============ -->
+<section class="section section--mist" id="topics" style="padding-top:72px;">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">The First-Year Experience</span>
+      <h2>Seven steps through your first year</h2>
+      <p>Select a topic to jump straight to its content. Each step builds on the one before it — from Welcome Week to giving back as a mentor.</p>
+    </div>
+
+    <div class="fye-grid">
+      <button class="fye-card reveal" data-target="detail-welcome">
+        <div class="fye-cap">
+          <span class="icn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M16.2 7.8l-2.2 6.4-6.4 2.2 2.2-6.4z"/></svg></span>
+          <span class="step">i</span>
+        </div>
+        <div class="fye-body">
+          <h3>Welcome Week</h3>
+          <p>Kick off your journey with orientation, campus navigation, service introductions, and key expectations.</p>
+          <span class="link-arrow">Learn more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </div>
+      </button>
+
+      <button class="fye-card warm reveal" data-target="detail-fellow">
+        <div class="fye-cap">
+          <span class="icn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+          <span class="step">ii</span>
+        </div>
+        <div class="fye-body">
+          <h3>Meet your Peer Fellow</h3>
+          <p>Every first-year student is connected to a trained Peer Fellow for guidance, belonging, and early support.</p>
+          <span class="link-arrow">Learn more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </div>
+      </button>
+
+      <button class="fye-card reveal" data-target="detail-academic">
+        <div class="fye-cap">
+          <span class="icn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+          <span class="step">iii</span>
+        </div>
+        <div class="fye-body">
+          <h3>Academic Success Basics</h3>
+          <p>Understand attendance, Blackboard, Banner, advising, your degree plan, GPA, and the deadlines that matter.</p>
+          <span class="link-arrow">Learn more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </div>
+      </button>
+
+      <button class="fye-card warm reveal" data-target="detail-leadership">
+        <div class="fye-cap">
+          <span class="icn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14.5L7 22l5-3 5 3-1.5-7.5"/></svg></span>
+          <span class="step">iv</span>
+        </div>
+        <div class="fye-body">
+          <h3>Leadership Discovery</h3>
+          <p>Discover your interests, strengths, values, and leadership pathway through the Leadership Academy.</p>
+          <span class="link-arrow">Learn more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </div>
+      </button>
+
+      <button class="fye-card reveal" data-target="detail-career">
+        <div class="fye-cap">
+          <span class="icn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="step">v</span>
+        </div>
+        <div class="fye-body">
+          <h3>Career Exploration</h3>
+          <p>Start early with career interests, skills, CV basics, and future pathways connected to Career Services.</p>
+          <span class="link-arrow">Learn more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </div>
+      </button>
+
+      <button class="fye-card warm reveal" data-target="detail-planning">
+        <div class="fye-cap">
+          <span class="icn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15v-4M12 17V8M17 17v-6"/></svg></span>
+          <span class="step">vi</span>
+        </div>
+        <div class="fye-body">
+          <h3>Future Planning</h3>
+          <p>Create a first-year success plan with support actions, goals, and follow-up — with advising help if you need it.</p>
+          <span class="link-arrow">Learn more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </div>
+      </button>
+
+      <button class="fye-card reveal" data-target="detail-mentor" id="mentor-apply">
+        <div class="fye-cap">
+          <span class="icn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 1 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg></span>
+          <span class="step">vii</span>
+        </div>
+        <div class="fye-body">
+          <h3>Apply to be a mentor</h3>
+          <p>Strong students can apply to support future first-year cohorts — for those drawn to leadership and service.</p>
+          <span class="link-arrow">Learn more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </div>
+      </button>
+
+      <div class="fye-card reveal" style="cursor:default;background:linear-gradient(145deg,var(--navy-950),var(--navy-800));border:none;">
+        <div class="fye-body" style="justify-content:center;padding:26px 22px;">
+          <h3 style="color:#fff;">Not sure where to start?</h3>
+          <p style="color:#b9c6dc;">Book a First-Year Support Meeting and we will point you in the right direction.</p>
+          <a href="#appointment-form" class="btn btn-orange btn-sm" style="margin-top:16px;align-self:flex-start;">Book now
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ Detail panels ============ -->
+    <div class="fye-detail">
+
+      <div class="detail-panel" id="detail-welcome">
+        <div class="detail-head">
+          <div>
+            <h3>Welcome Week</h3>
+            <p class="who">Orientation · Campus Life · Registrar</p>
+          </div>
+          <a href="#resources" class="btn btn-orange btn-sm">View orientation schedule
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+        <div class="detail-body">
+          <div class="col">
+            <h4>What this step covers</h4>
+            <ul class="detail-list">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Orientation checklist, event calendar, required sessions, and key expectations for your first weeks.</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>College introductions and welcome sessions — see the <a href="https://www.pmu.edu.sa/academics/undergraduate_degree_programs" target="_blank" rel="noopener">undergraduate degree programs</a>.</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Campus tour and the <a href="https://pmu.edu.sa/life_pmu/pdf/university%20map.pdf" target="_blank" rel="noopener">digital campus map</a>.</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span><a href="https://www.pmu.edu.sa/admission/academic_calendar_2026_2027_ro" target="_blank" rel="noopener">Academic calendar</a> and important first-semester deadlines.</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Introduction to SEEC services and the key contacts you will lean on all year.</span></li>
+            </ul>
+          </div>
+          <div class="detail-aside">
+            <span class="lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>After student login</span>
+            <p>Your personal dashboard tracks session attendance and checklist completion — Not Started, In Progress, or Completed — so you always know your next step.</p>
+            <a href="#appointment-form" class="btn btn-outline-navy btn-sm">Ask about orientation</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="detail-panel is-hidden" id="detail-fellow">
+        <div class="detail-head">
+          <div>
+            <h3>Meet your Peer Fellow</h3>
+            <p class="who">SEEC · Campus Life · Peer Mentor Coordinator</p>
+          </div>
+          <a href="#appointment-form" class="btn btn-orange btn-sm">Request a check-in
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+        <div class="detail-body">
+          <div class="col">
+            <h4>What this step covers</h4>
+            <ul class="detail-list">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Every first-year student is connected to a trained Peer Fellow for guidance and belonging.</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Your Peer Fellow helps with orientation questions, campus navigation, registration questions, study planning, student life, and finding the right PMU service.</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Fellows send reminders and approved notifications only — they do not have Banner access.</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Schedule a meeting, send a question, or view your Peer Fellow's upcoming sessions.</span></li>
+            </ul>
+          </div>
+          <div class="detail-aside">
+            <span class="lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>After student login</span>
+            <p>See your assigned Peer Fellow's name, college, PMU email, and available meeting times — plus a personal welcome message from them.</p>
+            <a href="#appointment-form" class="btn btn-outline-navy btn-sm">Schedule a Peer Fellow meeting</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="detail-panel is-hidden" id="detail-academic">
+        <div class="detail-head">
+          <div>
+            <h3>Academic Success Basics</h3>
+            <p class="who">SEEC · Advising · Registrar</p>
+          </div>
+        </div>
+        <div class="detail-body">
+          <div class="col">
+            <h4>Micro-guides &amp; videos</h4>
+            <ul class="detail-list">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3l14 9-14 9z"/></svg><span><a href="https://youtu.be/EUZG-y328hQ" target="_blank" rel="noopener">How to find your academic advisor</a></span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3l14 9-14 9z"/></svg><span><a href="https://youtu.be/lzZa9-N_eL4" target="_blank" rel="noopener">Course confirmation for Prep &amp; new students</a></span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3l14 9-14 9z"/></svg><span><a href="https://youtu.be/V6vjUB8QdSA" target="_blank" rel="noopener">Booking an e-appointment</a> · <a href="https://youtu.be/jYgv5UcQQuE" target="_blank" rel="noopener">attending an e-appointment</a></span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3l14 9-14 9z"/></svg><span>Degree Works: <a href="https://www.youtube.com/watch?v=UAYgJjLV_TQ" target="_blank" rel="noopener">degree audit</a> · <a href="https://www.youtube.com/watch?v=mYXbG5Qr54E" target="_blank" rel="noopener">planning</a> · <a href="https://www.youtube.com/watch?v=2JXUm78kb9w" target="_blank" rel="noopener">final review</a></span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3l14 9-14 9z"/></svg><span><a href="https://www.youtube.com/watch?v=BusOf0f_CJE" target="_blank" rel="noopener">Print your class schedule</a> · <a href="https://www.youtube.com/watch?v=sA45h9bx_iQ" target="_blank" rel="noopener">get your books from PMU</a> · <a href="https://www.youtube.com/watch?v=7qRl87om69A" target="_blank" rel="noopener">use PMU email</a></span></li>
+            </ul>
+          </div>
+          <div class="detail-aside">
+            <span class="lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>After student login</span>
+            <p>The content library tracks your completion across attendance, Blackboard, Banner, advising, degree plan, GPA, and deadline guides.</p>
+            <a href="#appointment-form" class="btn btn-outline-navy btn-sm">Get study planning support</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="detail-panel is-hidden" id="detail-leadership">
+        <div class="detail-head">
+          <div>
+            <h3>Leadership Discovery</h3>
+            <p class="who">SEEC · Leadership Academy</p>
+          </div>
+          <a href="index.html#services" class="btn btn-orange btn-sm">Explore Leadership Academy
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+        <div class="detail-body">
+          <div class="col">
+            <h4>What this step covers</h4>
+            <ul class="detail-list">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Discover your interests, strengths, values, and personal leadership pathway.</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>An introduction to the Leadership Academy and student development tracks.</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Workshops, clubs, and opportunities matched to your interests.</span></li>
+            </ul>
+          </div>
+          <div class="detail-aside">
+            <span class="lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>After student login</span>
+            <p>Enroll directly into Leadership Academy tracks and follow your progress as you build leadership evidence.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="detail-panel is-hidden" id="detail-career">
+        <div class="detail-head">
+          <div>
+            <h3>Career Exploration</h3>
+            <p class="who">SEEC · Career Services</p>
+          </div>
+        </div>
+        <div class="detail-body">
+          <div class="col">
+            <h4>What this step covers</h4>
+            <ul class="detail-list">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Start early with career interests, skills, and CV basics.</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Complete a career self-assessment and connect to Career Services.</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Map future pathways from your very first semester.</span></li>
+            </ul>
+          </div>
+          <div class="detail-aside">
+            <span class="lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>After student login</span>
+            <p>Your career readiness completion status is tracked so you can see how far you have come — and what to do next.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="detail-panel is-hidden" id="detail-planning">
+        <div class="detail-head">
+          <div>
+            <h3>Future Planning</h3>
+            <p class="who">SEEC · Student Advising</p>
+          </div>
+          <a href="#appointment-form" class="btn btn-orange btn-sm">Book advising help
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+        <div class="detail-body">
+          <div class="col">
+            <h4>What this step covers</h4>
+            <ul class="detail-list">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Create a first-year success plan with support actions, goals, and follow-up.</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Book an appointment with Student Advising if you would like help building the plan.</span></li>
+            </ul>
+          </div>
+          <div class="detail-aside">
+            <span class="lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>After student login</span>
+            <p>Your success plan lives in your dashboard, linked to advising appointments so goals and follow-ups stay in one place.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="detail-panel is-hidden" id="detail-mentor">
+        <div class="detail-head">
+          <div>
+            <h3>Apply to be a mentor</h3>
+            <p class="who">Returning students · via Banner</p>
+          </div>
+        </div>
+        <div class="detail-body">
+          <div class="col">
+            <h4>What this step covers</h4>
+            <ul class="detail-list">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Strong students can apply to support future first-year cohorts.</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>The pathway is built for students interested in leadership and service.</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Application, eligibility review, interview, and training happen through one workflow.</span></li>
+            </ul>
+          </div>
+          <div class="detail-aside">
+            <span class="lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Application link</span>
+            <p>The mentor application opens through Banner. The direct link will be provided by SEEC when the next cohort opens.</p>
+            <a href="#" class="btn btn-outline-navy btn-sm" aria-disabled="true">Application opens via Banner</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ Appointment form ============ -->
+<section class="section" id="appointment-form">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">First-year support meetings</span>
+      <h2>Schedule a First-Year Support Meeting</h2>
+      <p>Request a meeting with your Peer Mentor or a Student Advisor based on the type of support you need. Availability is kept up to date by SEEC.</p>
+    </div>
+
+    <div class="form-layout">
+      <div class="form-shell reveal">
+        <div class="form-head">
+          <div>
+            <h3>Appointment request</h3>
+            <p>You will receive a confirmation once your request is submitted.</p>
+          </div>
+          <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Student login required</span>
+        </div>
+        <div class="form-body" id="fyeFormBody">
+          <form id="fyeForm" novalidate>
+            <div class="f-grid">
+              <div class="f-field">
+                <label for="fName">Student name <span class="req">*</span></label>
+                <input type="text" id="fName" name="studentName" autocomplete="name" required>
+              </div>
+              <div class="f-field">
+                <label for="fId">Student ID <span class="req">*</span></label>
+                <input type="text" id="fId" name="studentId" inputmode="numeric" placeholder="e.g. 202512345" required>
+              </div>
+              <div class="f-field full">
+                <label for="fCollege">College / major <span class="opt-tag">Preferred</span></label>
+                <input type="text" id="fCollege" name="college" placeholder="e.g. College of Computer Engineering &amp; Science — Software Engineering">
+                <span class="f-hint">Helps us route you to the right support.</span>
+              </div>
+
+              <div class="f-section-rule"><h4>What do you need?</h4></div>
+
+              <div class="f-field">
+                <label for="fSupport">Type of support needed <span class="req">*</span></label>
+                <select id="fSupport" name="supportType" required>
+                  <option value="" selected disabled>Select the reason for your appointment</option>
+                  <option>Orientation / transition support</option>
+                  <option>Registration guidance</option>
+                  <option>Banner or schedule support</option>
+                  <option>Academic adjustment concern</option>
+                  <option>Need help understanding PMU services</option>
+                  <option>Peer Mentor check-in</option>
+                  <option>Study planning support</option>
+                  <option>Campus navigation support</option>
+                  <option>Personal concern / need direction</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div class="f-field">
+                <label for="fWho">Preferred support unit <span class="req">*</span></label>
+                <select id="fWho" name="supportPerson" required>
+                  <option value="" selected disabled>Who do you need to meet?</option>
+                  <option value="mentor">Peer Mentor</option>
+                  <option value="advisor">Student Advisor</option>
+                  <option value="counselor">Counselor</option>
+                </select>
+              </div>
+              <div class="f-field">
+                <label for="fPerson">Mentor, advisor, or counselor name <span class="req">*</span></label>
+                <select id="fPerson" name="personName" required disabled>
+                  <option value="" selected disabled>Choose a support person first</option>
+                </select>
+                <span class="f-hint">Only currently available names are shown.</span>
+              </div>
+              <div class="f-field">
+                <label for="fDate">Available date <span class="req">*</span></label>
+                <input type="date" id="fDate" name="date" required>
+              </div>
+              <div class="f-field">
+                <label for="fTime">Available time <span class="req">*</span></label>
+                <select id="fTime" name="time" required>
+                  <option value="" selected disabled>Select a time slot</option>
+                  <option>9:00 – 9:30 AM</option>
+                  <option>10:00 – 10:30 AM</option>
+                  <option>11:00 – 11:30 AM</option>
+                  <option>12:30 – 1:00 PM</option>
+                  <option>2:00 – 2:30 PM</option>
+                  <option>3:30 – 4:00 PM</option>
+                </select>
+              </div>
+              <div class="f-field">
+                <label for="fContact">Preferred contact method <span class="req">*</span></label>
+                <select id="fContact" name="contact" required>
+                  <option value="" selected disabled>How should we reach you?</option>
+                  <option>PMU email</option>
+                  <option>Phone</option>
+                  <option>Teams</option>
+                </select>
+              </div>
+              <div class="f-field full">
+                <label for="fMsg">Brief message <span class="req">*</span></label>
+                <textarea id="fMsg" name="message" placeholder="Tell us briefly what you would like help with." required></textarea>
+              </div>
+            </div>
+            <div class="f-actions">
+              <span class="meta">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4.5 8-11V5l-8-3-8 3v6c0 6.5 8 11 8 11z"/></svg>
+                Your request is routed to the SEEC advising workflow.
+              </span>
+              <button type="submit" class="btn btn-orange">Submit request
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <aside class="route-card reveal" aria-label="How your request is handled">
+        <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M4 9h16M9 20V9"/></svg>How it works</h4>
+        <div class="route-steps">
+          <div class="route-step"><span class="n">1</span><p><strong>Log in</strong> with your default PMU credentials.</p></div>
+          <div class="route-step"><span class="n">2</span><p>Choose the <strong>type of support</strong> you need.</p></div>
+          <div class="route-step"><span class="n">3</span><p>Pick a <strong>Peer Mentor or Student Advisor</strong> — only available names, dates, and times appear.</p></div>
+          <div class="route-step"><span class="n">4</span><p><strong>Submit</strong> and receive a confirmation notification.</p></div>
+          <div class="route-step"><span class="n">5</span><p>SEEC tracks your appointment status — Submitted, Confirmed, Completed — and <strong>follows up</strong> if needed.</p></div>
+        </div>
+        <div class="route-msg" style="margin-top:20px;">Availability is managed by SEEC. If a mentor or advisor is unavailable, their name and time slots will not appear.</div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Resources ============ -->
+<section class="section section--mist" id="resources">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Resources &amp; schedules</span>
+      <h2>Everything else you will need</h2>
+      <p>Open to everyone — no login required.</p>
+    </div>
+    <div class="cta-rows">
+      <a class="cta-row-card reveal" href="#">
+        <span class="icn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
+        <span>
+          <h4>View orientation schedule</h4>
+          <p>The full Welcome Week timetable with dates, times, locations, and session details. Download the PDF or add sessions to your calendar.</p>
+          <span class="pill">Public</span>
+        </span>
+      </a>
+      <a class="cta-row-card reveal" href="#">
+        <span class="icn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg></span>
+        <span>
+          <h4>Download the handbook</h4>
+          <p>The Student Handbook, SEEC Student Success Booklet, registration, Banner, Blackboard, and Degree Works guides, and the campus map.</p>
+          <span class="pill">Public</span>
+        </span>
+      </a>
+      <a class="cta-row-card reveal" href="#">
+        <span class="icn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 2"/></svg></span>
+        <span>
+          <h4>View the full calendar</h4>
+          <p>Every First-Year Experience event — orientation, Peer Fellow check-ins, advising deadlines, workshops, wellbeing and career sessions.</p>
+          <span class="pill">Public</span>
+        </span>
+      </a>
+    </div>
+    <div style="margin-top:34px;" class="reveal">
+      <div class="notice notice-info">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+        <span>Your first year is easier when you know what to do, where to go, and who can support you. This toolkit brings together the key resources from the PMU Student Success Blueprint into one clear pathway: start strong, understand your degree, build your study system, connect with support, and design your future with purpose.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer id="footer">
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-col">
+        <div class="foot-brand">
+          <svg class="brand-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <circle cx="24" cy="24" r="23" fill="#0f2a54" stroke="#f97516" stroke-width="1.5"/>
+            <path d="M24 14L31 18.5V27.5L24 32L17 27.5V18.5L24 14Z" fill="#f97516"/>
+            <path d="M24 19L27.5 21.2V25.8L24 28L20.5 25.8V21.2L24 19Z" fill="#0b2247"/>
+          </svg>
+          <div>
+            <h4>SEEC</h4>
+            <span>Student Excellence &amp; Empowerment Center</span>
+          </div>
+        </div>
+        <p class="desc">Supporting students in their growth by creating a nurturing and inclusive environment where they can thrive both academically and personally.</p>
+        <div class="foot-social">
+          <a href="#" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-7.6 8.7L23 22h-6.9l-5.4-6.9L4.4 22H1.3l8.1-9.3L1 2h7l4.9 6.3zM16.6 20h1.9L7.5 3.9H5.5z"/></svg></a>
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
+          <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.55 4.78 5.86V21h-4v-5.4c0-1.3-.02-2.96-1.8-2.96-1.8 0-2.08 1.4-2.08 2.86V21H9z"/></svg></a>
+          <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor" stroke="none"/></svg></a>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h5>Services</h5>
+        <ul>
+          <li><a href="first-year-experience.html">First-Year Experience</a></li>
+          <li><a href="services-info.html#peer-fellows">Peer-to-Peer Fellows</a></li>
+          <li><a href="services-info.html#peer-tutoring">Peer Tutoring Support</a></li>
+          <li><a href="services-info.html#advising-hub">Student Advising Hub</a></li>
+          <li><a href="services-info.html#wellbeing">Wellbeing &amp; Learning Support</a></li>
+          <li><a href="services-info.html#leadership">Leadership Academy</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h5>Quick access</h5>
+        <ul>
+          <li><a href="index.html#overview">Visit SEEC</a></li>
+          <li><a href="index.html#appointment">Schedule an appointment</a></li>
+          <li><a href="index.html#footer">Contact us</a></li>
+          <li><a href="parent-support.html">Parent support</a></li>
+          <li><a href="services-info.html#student-jobs">Student opportunities</a></li>
+          <li><a href="index.html#impact">Student Affairs in numbers</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h5>Contact</h5>
+        <ul class="foot-contact">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 6L2 7"/></svg><a href="mailto:studentexcellence@pmu.edu.sa">studentexcellence@pmu.edu.sa</a></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Prince Mohammad Bin Fahd University, Al Khobar, Saudi Arabia</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><a href="tel:+966138499999">+966 13 849 9999</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Prince Mohammad Bin Fahd University. All rights reserved.</span>
+      <span><a href="#">Privacy policy</a> · <a href="#">Accessibility</a></span>
+    </div>
+  </div>
+</footer>
+<script>
+/* Frontend only: mobile menu, sticky nav shadow, scroll reveal. No data, no booking logic. */
+(function(){
+  const menu = document.getElementById('mobileMenu');
+  const scrim = document.getElementById('menuScrim');
+  const toggle = document.getElementById('menuToggle');
+
+  function openMenu(){ menu.classList.add('open'); scrim.classList.add('open'); toggle.setAttribute('aria-expanded','true'); document.body.style.overflow='hidden'; }
+  function closeMenu(){ menu.classList.remove('open'); scrim.classList.remove('open'); toggle.setAttribute('aria-expanded','false'); document.body.style.overflow=''; }
+
+  toggle.addEventListener('click', openMenu);
+  document.getElementById('menuClose').addEventListener('click', closeMenu);
+  scrim.addEventListener('click', closeMenu);
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
+  document.addEventListener('keydown', e => { if(e.key === 'Escape') closeMenu(); });
+
+  const nav = document.getElementById('navbar');
+  const onScroll = () => nav.classList.toggle('is-stuck', window.scrollY > 8);
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const items = document.querySelectorAll('.reveal');
+  if(reduce || !('IntersectionObserver' in window)){
+    items.forEach(el => el.classList.add('in'));
+  } else {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          const group = entry.target.parentElement;
+          const siblings = [...group.querySelectorAll(':scope > .reveal')];
+          const i = Math.max(0, siblings.indexOf(entry.target));
+          entry.target.style.transitionDelay = Math.min(i * 60, 300) + 'ms';
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, {rootMargin:'0px 0px -8% 0px', threshold:0.08});
+    items.forEach(el => io.observe(el));
+  }
+})();
+</script>
+<script>
+/* ============================================================
+   SEEC subpage behaviors (frontend only — no data is sent).
+   Each block guards on element presence so this file is shared.
+   ============================================================ */
+(function(){
+  "use strict";
+
+  /* ---------- helpers ---------- */
+  function $(id){ return document.getElementById(id); }
+  function show(el){ el && el.classList.remove('is-hidden'); }
+  function hide(el){ el && el.classList.add('is-hidden'); }
+  function setReq(el, on){ if(el){ el.required = !!on; if(!on) el.value = el.tagName === 'SELECT' ? '' : el.value; } }
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function refCode(prefix){
+    var d = new Date();
+    return prefix + '-' + d.getFullYear() + String(d.getMonth()+1).padStart(2,'0') + String(d.getDate()).padStart(2,'0') + '-' + String(Math.floor(1000 + Math.random()*9000));
+  }
+
+  function successPanel(container, title, body, ref){
+    container.innerHTML =
+      '<div class="success-panel">' +
+        '<div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></div>' +
+        '<h3>' + title + '</h3>' +
+        '<p>' + body + '</p>' +
+        '<span class="ref">Reference · ' + ref + '</span><br>' +
+        '<a class="btn btn-outline-navy" href="index.html">Back to SEEC home</a>' +
+      '</div>';
+    container.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block:'center'});
+  }
+
+  function wireSubmit(formId, bodyId, prefix, title, body, role){
+    var form = $(formId);
+    if(!form) return;
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      if(role && window.SEEC && !window.SEEC.requireRole(role)) return;
+      if(!form.checkValidity()){ form.reportValidity(); return; }
+      successPanel($(bodyId), title, body + ' Current status: <strong>New</strong>.', refCode(prefix));
+    });
+  }
+
+  /* ---------- First-Year Experience: topic cards -> detail panels ---------- */
+  var fyeCards = document.querySelectorAll('.fye-card[data-target]');
+  if(fyeCards.length){
+    fyeCards.forEach(function(card){
+      card.addEventListener('click', function(){
+        document.querySelectorAll('.detail-panel').forEach(hide);
+        fyeCards.forEach(function(c){ c.classList.remove('is-active'); });
+        card.classList.add('is-active');
+        var panel = $(card.dataset.target);
+        show(panel);
+        panel.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block:'start'});
+      });
+    });
+    var first = document.querySelector('.fye-card[data-target="detail-welcome"]');
+    if(first) first.classList.add('is-active');
+  }
+
+  /* ---------- First-Year Experience: dynamic mentor/advisor names ---------- */
+  var fWho = $('fWho'), fPerson = $('fPerson');
+  if(fWho && fPerson){
+    /* Demo availability — managed by SEEC admin in production. */
+    var roster = {
+      mentor: ['Peer Mentor — Cohort A (available)','Peer Mentor — Cohort B (available)','Peer Mentor — Cohort C (available)'],
+      advisor: ['Student Advisor — Engineering &amp; Sciences','Student Advisor — Business','Student Advisor — Law &amp; Core Programs'],
+      counselor: ['Wellbeing Counselor — Availability A','Wellbeing Counselor — Availability B']
+    };
+    fWho.addEventListener('change', function(){
+      var list = roster[fWho.value] || [];
+      fPerson.innerHTML = '<option value="" selected disabled>Select an available name</option>' +
+        list.map(function(n){ return '<option>' + n + '</option>'; }).join('');
+      fPerson.disabled = false;
+    });
+  }
+  wireSubmit('fyeForm','fyeFormBody','FYE',
+    'Request submitted',
+    'Your First-Year Support Meeting request has been sent to the SEEC advising workflow. You will receive a confirmation with your appointment details by your preferred contact method.','student');
+
+  /* ---------- Impact: counters + bars ---------- */
+  var counters = document.querySelectorAll('.count');
+  if(counters.length){
+    var fmt = function(n){ return n.toLocaleString('en-US'); };
+    var animate = function(el){
+      var target = parseInt(el.dataset.count, 10);
+      if(reduce || !('IntersectionObserver' in window)){ el.textContent = fmt(target); return; }
+      var t0 = null, dur = 1200;
+      function step(ts){
+        if(!t0) t0 = ts;
+        var p = Math.min((ts - t0) / dur, 1);
+        el.textContent = fmt(Math.round(target * (1 - Math.pow(1 - p, 3))));
+        if(p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    };
+    if(reduce || !('IntersectionObserver' in window)){
+      counters.forEach(animate);
+      document.querySelectorAll('.story-card').forEach(function(c){ c.classList.add('in'); });
+    } else {
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(en){
+          if(en.isIntersecting){
+            animate(en.target.querySelector('.count'));
+            en.target.classList.add('in');
+            io.unobserve(en.target);
+          }
+        });
+      }, {threshold:.35});
+      document.querySelectorAll('.story-card').forEach(function(c){ io.observe(c); });
+    }
+  }
+
+  /* ---------- Student Get Support: conditional logic + routing ---------- */
+  var sConcern = $('sConcern');
+  if(sConcern){
+    var routes = {
+      tutoring:      ['Tutorial Center / SEEC Academic Support','Thank you. Please add the course code and CRN so SEEC can match you with the correct tutor or academic support.'],
+      advisor:       ['Student Advising Hub','Your request will be routed to Student Advising. Please select a preferred appointment time.'],
+      wellbeing:     ['SEEC Wellbeing Channel → Counseling Department','SEEC will connect you to the appropriate wellbeing support channel. You do not need to share private details in this form.'],
+      accessibility: ['Learning Difficulties / Accessibility Unit','SEEC will route your request to the responsible accessibility support process.'],
+      workshops:     ['SEEC / Leadership Academy / Career Services','Your workshop interest will be added to SEEC training planning and upcoming sessions.'],
+      firstyear:     ['First-Year Program','SEEC will connect you to the First-Year support pathway.'],
+      peer:          ['Peer Mentor Coordinator / Campus Life','A peer mentor may contact you using approved communication channels.'],
+      career:        ['Career Services','Your request will be routed to Career Services or SEEC career readiness support.'],
+      leadership:    ['Leadership Academy','Your interest will be routed to Leadership Academy.'],
+      ioz:           ['IOZ / Business Development / Career Services','Your interest will be reviewed for suitable IOZ or employer-linked opportunities.'],
+      campuslife:    ['Campus Life','SEEC will connect you to Campus Life opportunities.'],
+      registration:  ['Registrar / Student Advising Hub','Your registration issue will be routed to the appropriate office.'],
+      other:         ['SEEC Intake','SEEC will review and route your request to the correct unit.']
+    };
+    var courseTriggers = {tutoring:1, registration:1};
+    sConcern.addEventListener('change', function(){
+      var v = sConcern.value;
+      var r = routes[v];
+      if(r){ $('routeOwner').textContent = r[0]; $('routeMsg').textContent = r[1]; }
+      /* wellbeing sub-option */
+      var wb = v === 'wellbeing';
+      wb ? show($('wellbeingBlock')) : hide($('wellbeingBlock'));
+      setReq($('sWellbeing'), wb);
+      if(!wb) hide($('urgentNotice'));
+      /* course fields */
+      var cc = !!courseTriggers[v];
+      cc ? show($('courseBlock')) : hide($('courseBlock'));
+      setReq($('sCourse'), cc); setReq($('sCrn'), cc);
+    });
+    function syncUrgent(){
+      var wb = $('sWellbeing'), ur = $('sUrgency');
+      var on = (sConcern.value === 'wellbeing' && wb.value === 'urgent') || ur.value === 'safety';
+      on ? show($('urgentNotice')) : hide($('urgentNotice'));
+    }
+    $('sWellbeing').addEventListener('change', syncUrgent);
+    $('sUrgency').addEventListener('change', syncUrgent);
+    sConcern.addEventListener('change', syncUrgent);
+  }
+  wireSubmit('supportForm','supportFormBody','SR',
+    'Request received',
+    'SEEC has your request. It is now in review and will be routed to the responsible team, who will contact you by your preferred support mode.','student');
+
+  /* ---------- Faculty referral: conditional logic + routing ---------- */
+  var rReason = $('rReason');
+  if(rReason){
+    var facRoutes = {
+      course:        ['Tutorial Center / Academic Advisor / Student Advisor','Course performance referrals include the course and CRN so support reaches the right section.'],
+      attendance:    ['Advisor / SEEC Early Alert','Repeated absence patterns are flagged to the advisor and the SEEC Early Alert workflow.'],
+      engagement:    ['SEEC / Advisor','Low participation or non-submission concerns are reviewed by SEEC together with the advisor.'],
+      advising:      ['Student Advising Hub','Academic planning and registration guidance concerns go straight to the Advising Hub.'],
+      wellbeing:     ['SEEC Wellbeing Channel → Counseling','Share the general concern only — the wellbeing channel handles confidential follow-up.'],
+      accessibility: ['Learning Difficulties / Accessibility Unit','Include your observation and the student\u2019s request if one was made.'],
+      other:         ['SEEC Intake','SEEC reviews the referral and routes it to the correct unit.']
+    };
+    var facCourse = {course:1, attendance:1, engagement:1};
+    rReason.addEventListener('change', function(){
+      var v = rReason.value, r = facRoutes[v];
+      if(r){ $('facRouteOwner').textContent = r[0]; $('facRouteMsg').textContent = r[1]; }
+      var cc = !!facCourse[v];
+      cc ? show($('rCourseBlock')) : hide($('rCourseBlock'));
+      setReq($('rCourse'), cc); setReq($('rCrn'), cc);
+      v === 'wellbeing' ? show($('rWellbeingNote')) : hide($('rWellbeingNote'));
+    });
+  }
+  wireSubmit('facForm','facFormBody','REF',
+    'Referral submitted',
+    'Thank you for looking out for your student. SEEC has routed the referral to the responsible unit and will track it to closure.','faculty');
+
+  /* ---------- Parent form: routing + relationship ---------- */
+  var pConcern = $('pConcern');
+  if(pConcern){
+    var parRoutes = {
+      advising:      ['Student Advising Hub','Questions about academic guidance and progress pathways are answered by the Advising Hub.'],
+      registration:  ['Registrar / Advising Hub','Registration, schedule, and class location issues are resolved with the Registrar.'],
+      wellbeing:     ['SEEC Wellbeing Channel','Handled with care by the wellbeing team. Privacy rules on disclosure apply.'],
+      accessibility: ['Accessibility / Learning Difficulties Unit','Accommodation and learning-barrier requests go to the specialized unit.']
+    };
+    pConcern.addEventListener('change', function(){
+      var r = parRoutes[pConcern.value];
+      if(r){ $('parRouteOwner').textContent = r[0]; $('parRouteMsg').textContent = r[1]; }
+    });
+    $('pRel').addEventListener('change', function(){
+      var other = this.value === 'other';
+      other ? show($('pRelOtherField')) : hide($('pRelOtherField'));
+      setReq($('pRelOther'), other);
+    });
+  }
+  wireSubmit('parForm','parFormBody','PAR',
+    'Concern received',
+    'Thank you for reaching out. Your concern has been routed to the right PMU team, and someone will contact you by your preferred method — within the privacy rules we explained above.');
+
+})();
+</script>
+
+<style id="seec-login-css">
+/* nav login controls */
+.login-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:var(--r-sm);
+  border:1.5px solid var(--gray-300);background:#fff;color:var(--navy-900);cursor:pointer;
+  font-family:var(--font-display);font-weight:600;font-size:13px;white-space:nowrap;
+  transition:border-color .2s var(--ease), background .2s var(--ease);}
+.login-btn svg{width:15px;height:15px;color:var(--orange-600);}
+.login-btn:hover{border-color:var(--navy-900);background:var(--navy-050);}
+.user-chip{display:inline-flex;align-items:center;gap:9px;padding:8px 8px 8px 14px;border-radius:999px;
+  background:var(--navy-950);color:#fff;font-family:var(--font-display);font-weight:600;font-size:12.5px;}
+.user-chip .av{width:24px;height:24px;border-radius:50%;background:var(--orange-500);display:flex;align-items:center;justify-content:center;font-size:11px;color:#fff;}
+.user-chip .role-tag{font-size:9.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#ffc79a;}
+.user-chip button{border:none;background:rgba(255,255,255,.12);color:#fff;border-radius:999px;padding:5px 11px;
+  font-family:var(--font-display);font-weight:600;font-size:11px;cursor:pointer;transition:background .2s var(--ease);}
+.user-chip button:hover{background:rgba(255,255,255,.24);}
+@media(max-width:1080px){.nav-cta .login-btn,.nav-cta .user-chip{display:none;}}
+.mobile-menu .login-btn{width:100%;justify-content:center;margin-top:14px;}
+.mobile-menu .user-chip{width:100%;justify-content:space-between;margin-top:14px;box-sizing:border-box;}
+
+/* modal */
+.login-scrim{position:fixed;inset:0;background:rgba(6,22,48,.55);backdrop-filter:blur(3px);z-index:90;
+  opacity:0;visibility:hidden;transition:opacity .25s var(--ease), visibility .25s;}
+.login-scrim.open{opacity:1;visibility:visible;}
+.login-modal{position:fixed;top:50%;left:50%;transform:translate(-50%,-46%) scale(.97);z-index:91;
+  width:min(430px, calc(100vw - 36px));background:#fff;border-radius:var(--r-lg);box-shadow:var(--shadow-lg);
+  opacity:0;visibility:hidden;transition:opacity .25s var(--ease), transform .25s var(--ease), visibility .25s;overflow:hidden;}
+.login-modal.open{opacity:1;visibility:visible;transform:translate(-50%,-50%) scale(1);}
+.login-modal .lm-head{padding:24px 28px 18px;background:linear-gradient(135deg,var(--navy-950),var(--navy-800));}
+.login-modal .lm-head h3{color:#fff;font-size:17px;font-weight:600;}
+.login-modal .lm-head p{color:#b9c6dc;font-size:12.5px;margin-top:5px;line-height:1.55;}
+.login-modal .lm-body{padding:22px 28px 26px;display:flex;flex-direction:column;gap:11px;}
+.role-opt{display:flex;align-items:center;gap:14px;padding:15px 16px;border:1.5px solid var(--gray-300);border-radius:var(--r-md);
+  background:#fff;cursor:pointer;text-align:left;width:100%;
+  transition:border-color .18s var(--ease), background .18s var(--ease), transform .18s var(--ease);}
+.role-opt:hover{border-color:var(--orange-500);background:var(--orange-050);transform:translateY(-1px);}
+.role-opt .icn{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  background:linear-gradient(145deg,var(--navy-950),var(--navy-700));color:#fff;}
+.role-opt:nth-child(2) .icn{background:linear-gradient(145deg,var(--orange-700),var(--orange-500));}
+.role-opt .icn svg{width:18px;height:18px;}
+.role-opt h4{font-family:var(--font-display);font-size:14.5px;font-weight:600;color:var(--navy-900);}
+.role-opt p{font-size:12px;color:var(--gray-500);margin-top:2px;line-height:1.45;}
+.lm-note{font-size:11.5px;color:var(--gray-400);text-align:center;line-height:1.5;}
+.lm-close{position:absolute;top:14px;right:14px;background:rgba(255,255,255,.12);border:none;border-radius:50%;
+  width:30px;height:30px;display:flex;align-items:center;justify-content:center;color:#fff;cursor:pointer;}
+.lm-close svg{width:15px;height:15px;}
+
+/* form gate */
+.gate-wrap{position:relative;}
+.gate-overlay{position:absolute;inset:0;z-index:5;border-radius:0 0 var(--r-lg) var(--r-lg);
+  background:linear-gradient(180deg, rgba(245,247,251,.6), rgba(245,247,251,.96) 34%);
+  backdrop-filter:blur(3.5px);display:flex;align-items:center;justify-content:center;padding:34px;}
+.gate-card{text-align:center;max-width:380px;}
+.gate-card .icn{width:54px;height:54px;border-radius:50%;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(145deg,var(--navy-950),var(--navy-700));color:#fff;box-shadow:var(--shadow-md);}
+.gate-card .icn svg{width:23px;height:23px;}
+.gate-card h4{font-family:var(--font-display);font-size:17px;font-weight:600;color:var(--navy-900);}
+.gate-card p{font-size:13.5px;color:var(--gray-500);margin-top:8px;line-height:1.6;}
+.gate-card .btn{margin-top:18px;}
+
+/* FYE welcome banner */
+.welcome-banner{background:linear-gradient(135deg,var(--navy-950),var(--navy-800));border-radius:var(--r-lg);
+  padding:26px 30px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;box-shadow:var(--shadow-md);margin-bottom:40px;}
+.welcome-banner .av{width:48px;height:48px;border-radius:50%;background:var(--orange-500);display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-serif);font-size:21px;color:#fff;flex-shrink:0;}
+.welcome-banner h3{color:#fff;font-size:18px;font-weight:600;}
+.welcome-banner p{color:#b9c6dc;font-size:13.5px;margin-top:4px;line-height:1.6;max-width:640px;}
+</style>
+<script>
+/* ============================================================
+   SEEC demo login (frontend only).
+   Persists via localStorage when available (works locally and
+   when deployed); falls back to per-page memory otherwise.
+   ============================================================ */
+(function(){
+  "use strict";
+  var mem = null;
+  var store = {
+    get: function(){ try{ return JSON.parse(localStorage.getItem('seecDemoUser')); }catch(e){ return mem; } },
+    set: function(v){ mem = v; try{ localStorage.setItem('seecDemoUser', JSON.stringify(v)); }catch(e){} },
+    clear: function(){ mem = null; try{ localStorage.removeItem('seecDemoUser'); }catch(e){} }
+  };
+  var PROFILES = {
+    student: { role:'student', label:'Student', name:'Sara Al-Demo', first:'Sara', id:'22222222',
+               email:'22222222@pmu.edu.sa', college:'College of Computer Engineering & Science', major:'Software Engineering',
+               cohort:'Fall 2026 · First-Year Cohort C', term:'Fall 2026', advisorName:'Dr. Huda Al-Amri',
+               peerFellowName:'Nora Al-Qahtani', peerFellowEmail:'n.alqahtani@pmu.edu.sa' },
+    faculty: { role:'faculty', label:'Faculty', name:'Dr. Fahad Al-Demo', dept:'College of Computer Engineering & Science',
+               email:'f.aldemo@pmu.edu.sa' }
+  };
+
+  /* ---------- modal ---------- */
+  var scrim = document.createElement('div'); scrim.className='login-scrim';
+  var modal = document.createElement('div'); modal.className='login-modal';
+  modal.setAttribute('role','dialog'); modal.setAttribute('aria-modal','true'); modal.setAttribute('aria-label','Demo login');
+  modal.innerHTML =
+    '<div class="lm-head">' +
+      '<button class="lm-close" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button>' +
+      '<h3>Sign in to SEEC</h3>' +
+      '<p>Demo preview — in production this uses your default PMU credentials. Choose a role to see its experience.</p>' +
+    '</div>' +
+    '<div class="lm-body">' +
+      '<button class="role-opt" data-role="student">' +
+        '<span class="icn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg></span>' +
+        '<span><h4>Continue as Student</h4><p>Unlocks the service request and appointment forms, with your details auto-filled.</p></span>' +
+      '</button>' +
+      '<button class="role-opt" data-role="faculty">' +
+        '<span class="icn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h1M9 13h1M14 9h1M14 13h1"/></svg></span>' +
+        '<span><h4>Continue as Faculty</h4><p>Unlocks the student referral form for instructors, chairs, and deans.</p></span>' +
+      '</button>' +
+      '<p class="lm-note">Parents don\u2019t need an account \u2014 the parent form is always open.</p>' +
+    '</div>';
+  document.body.appendChild(scrim); document.body.appendChild(modal);
+
+  function openModal(){ scrim.classList.add('open'); modal.classList.add('open'); }
+  function closeModal(){ scrim.classList.remove('open'); modal.classList.remove('open'); }
+  scrim.addEventListener('click', closeModal);
+  modal.querySelector('.lm-close').addEventListener('click', closeModal);
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeModal(); });
+  modal.querySelectorAll('.role-opt').forEach(function(b){
+    b.addEventListener('click', function(){ store.set(PROFILES[b.dataset.role]); closeModal(); render(); });
+  });
+
+  /* ---------- nav controls ---------- */
+  function navControls(){
+    var user = store.get();
+    ['#navbar .nav-cta', '#mobileMenu'].forEach(function(sel, i){
+      var host = document.querySelector(sel);
+      if(!host) return;
+      var old = host.querySelector('.login-btn, .user-chip');
+      if(old) old.remove();
+      var el;
+      if(user){
+        el = document.createElement('span'); el.className='user-chip';
+        el.innerHTML = '<span class="av">' + (user.role==='student'?'S':'F') + '</span>' +
+          '<span>' + (user.role==='student' ? user.id : user.name) + '<br><span class="role-tag">' + user.label + ' · demo</span></span>' +
+          '<button type="button">Sign out</button>';
+        el.querySelector('button').addEventListener('click', function(){ store.clear(); render(); });
+      } else {
+        el = document.createElement('button'); el.type='button'; el.className='login-btn';
+        el.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/></svg>Log in';
+        el.addEventListener('click', openModal);
+      }
+      if(i===0){ host.insertBefore(el, host.firstChild); } else { host.appendChild(el); }
+    });
+  }
+
+  /* ---------- form gating + autofill ---------- */
+  var GATES = [
+    { body:'fyeFormBody',     role:'student', what:'the First-Year Support Meeting form' },
+    { body:'supportFormBody', role:'student', what:'the Student Service Request form' },
+    { body:'facFormBody',     role:'faculty', what:'the referral form' }
+  ];
+
+  function setVal(id, v){ var el=document.getElementById(id); if(el && !el.dataset.userEdited){ el.value=v; } }
+
+  function autofill(user){
+    if(!user) return;
+    if(user.role==='student'){
+      /* FYE form */          setVal('fName',user.name); setVal('fId',user.id); setVal('fCollege',user.college+' \u2014 '+user.major);
+      /* Get Support form */  setVal('sId',user.id); setVal('sName',user.name); setVal('sEmail',user.email);
+                              setVal('sCollege',user.college); setVal('sMajor',user.major);
+    }
+    if(user.role==='faculty'){ setVal('rName',user.name); setVal('rDept',user.dept); }
+  }
+
+  function clearFill(){
+    ['fName','fId','fCollege','sId','sName','sEmail','sCollege','sMajor','rName','rDept'].forEach(function(id){
+      var el=document.getElementById(id); if(el && !el.dataset.userEdited) el.value='';
+    });
+  }
+  document.addEventListener('input', function(e){
+    if(e.target && e.target.matches('input,select,textarea')) e.target.dataset.userEdited='1';
+  });
+
+  function gates(){
+    var user = store.get();
+    GATES.forEach(function(g){
+      var body = document.getElementById(g.body);
+      if(!body) return;
+      var shell = body.closest('.form-shell') || body;
+      shell.classList.add('gate-wrap');
+      var ov = shell.querySelector('.gate-overlay');
+      var authorized = user && user.role === g.role;
+      if(authorized){ if(ov) ov.remove(); return; }
+      if(!ov){
+        ov = document.createElement('div'); ov.className='gate-overlay';
+        var who = g.role==='student' ? 'Student' : 'Faculty';
+        var cross = user ? '<p style="margin-top:6px;">You are signed in as <strong>' + user.label + '</strong> \u2014 this form needs a ' + who.toLowerCase() + ' account.</p>' : '';
+        ov.innerHTML = '<div class="gate-card">' +
+          '<span class="icn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>' +
+          '<h4>' + who + ' login required</h4>' +
+          '<p>Sign in with your default PMU credentials to open ' + g.what + '.</p>' + cross +
+          '<button type="button" class="btn btn-orange">Log in as ' + who + ' (demo)</button></div>';
+        ov.querySelector('button').addEventListener('click', function(){
+          store.set(PROFILES[g.role]); render();
+        });
+        shell.appendChild(ov);
+      }
+    });
+  }
+
+  /* ---------- FYE personalized welcome ---------- */
+  function fyeWelcome(){
+    var user = store.get();
+    var topics = document.getElementById('topics');
+    var existing = document.getElementById('fyeWelcome');
+    if(!topics) return;
+    if(user && user.role==='student'){
+      if(existing) return;
+      var b = document.createElement('div');
+      b.id='fyeWelcome'; b.className='welcome-banner';
+      b.innerHTML = '<span class="av">'+user.first.charAt(0)+'</span><div>' +
+        '<h3>Welcome, ' + user.first + '</h3>' +
+        '<p>Your first year at PMU starts here. This First-Year Success Hub helps you follow your orientation steps, connect with your Academic Advisor and Peer Fellow, access key student resources, and stay on track throughout your first semester.</p></div>';
+      topics.querySelector('.container').insertBefore(b, topics.querySelector('.section-head'));
+    } else if(existing){ existing.remove(); }
+  }
+
+  function render(){
+    navControls();
+    gates();
+    var user = store.get();
+    user ? autofill(user) : clearFill();
+    fyeWelcome();
+  }
+  render();
+  /* public API for form submit guards */
+  window.SEEC = {
+    getUser: function(){ return store.get(); },
+    requireRole: function(role){
+      var u = store.get();
+      if(u && u.role === role) return true;
+      openModal();
+      return false;
+    }
+  };
+})();
+</script>
+
+</body>
+</html>

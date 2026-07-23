@@ -1,0 +1,1848 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Excellence &amp; Empowerment Center | Prince Mohammad Bin Fahd University</title>
+<meta name="description" content="SEEC is a university-wide ecosystem at PMU supporting academic success, wellbeing, leadership, engagement, and career readiness.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   [NG] GLOBAL — CSS  →  styles.scss (design tokens, reset, shared utilities)                    START
+   ============================================================ */
+/* ============================================================
+   SEEC — Student Excellence & Empowerment Center
+   Design tokens
+   ============================================================ */
+:root{
+  /* Ink */
+  --navy-950:#061630;
+  --navy-900:#0b2247;
+  --navy-800:#123163;
+  --navy-700:#1d4a86;
+  --navy-100:#dde5f1;
+  --navy-050:#eef2f8;
+  /* Accent */
+  --orange-700:#c4540a;
+  --orange-600:#e2650a;
+  --orange-500:#f97516;
+  --orange-400:#ff9a4d;
+  --orange-100:#fdeadb;
+  --orange-050:#fff7f0;
+  /* Neutrals */
+  --white:#ffffff;
+  --mist:#f5f7fb;
+  --gray-100:#eef1f6;
+  --gray-200:#e4e9f1;
+  --gray-300:#cfd7e3;
+  --gray-400:#98a3b6;
+  --gray-500:#6a7688;
+  --gray-700:#3f4b5e;
+  --gray-900:#121b2c;
+  /* Type */
+  --font-display:'Sora', system-ui, sans-serif;
+  --font-body:'Inter', system-ui, sans-serif;
+  --font-serif:'Newsreader', Georgia, serif;
+  /* Elevation — soft, layered, navy-tinted */
+  --shadow-xs:0 1px 2px rgba(6,22,48,.05);
+  --shadow-sm:0 1px 2px rgba(6,22,48,.04), 0 4px 12px -4px rgba(6,22,48,.08);
+  --shadow-md:0 2px 4px rgba(6,22,48,.04), 0 12px 28px -8px rgba(6,22,48,.12);
+  --shadow-lg:0 4px 8px rgba(6,22,48,.05), 0 28px 56px -16px rgba(6,22,48,.24);
+  /* Geometry */
+  --r-xs:8px; --r-sm:10px; --r-md:14px; --r-lg:20px; --r-xl:26px;
+  --container:1200px;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+
+/* ============================================================
+   Base
+   ============================================================ */
+*,*::before,*::after{box-sizing:border-box;}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
+body{
+  margin:0;
+  font-family:var(--font-body);
+  color:var(--gray-900);
+  background:var(--white);
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  line-height:1.6;
+  font-size:16px;
+}
+h1,h2,h3,h4,h5{font-family:var(--font-display);color:var(--navy-900);margin:0;line-height:1.15;letter-spacing:-.015em;}
+p{margin:0;}
+a{color:inherit;text-decoration:none;}
+img{max-width:100%;display:block;}
+button{font-family:inherit;cursor:pointer;}
+ul{margin:0;padding:0;list-style:none;}
+::selection{background:var(--orange-100);color:var(--navy-900);}
+
+:focus-visible{outline:2.5px solid var(--orange-500);outline-offset:3px;border-radius:4px;}
+.hero :focus-visible,.appointment :focus-visible,.impact :focus-visible,footer :focus-visible{outline-color:var(--orange-400);}
+
+.container{max-width:var(--container);margin:0 auto;padding:0 32px;}
+.skip-link{
+  position:absolute;left:-9999px;top:0;z-index:200;background:var(--navy-900);color:#fff;
+  padding:12px 20px;border-radius:0 0 var(--r-sm) 0;font-size:14px;font-weight:600;
+}
+.skip-link:focus{left:0;}
+
+/* Section rhythm */
+.section{padding:96px 0;}
+.section--tight{padding:72px 0;}
+.section--mist{background:var(--mist);border-block:1px solid var(--gray-200);}
+
+.eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:var(--font-display);font-weight:600;font-size:11.5px;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--orange-600);
+}
+.eyebrow::before{content:"";width:20px;height:1.5px;background:currentColor;border-radius:2px;}
+.eyebrow--light{color:var(--orange-400);}
+
+.section-head{max-width:660px;margin-bottom:52px;}
+.section-head.center{margin-inline:auto;text-align:center;}
+.section-head.center .eyebrow{justify-content:center;}
+.section-head h2{font-size:clamp(28px,3.2vw,40px);margin-top:16px;font-weight:600;}
+.section-head p{margin-top:16px;color:var(--gray-500);font-size:16.5px;line-height:1.65;}
+
+/* ============================================================
+   Buttons
+   ============================================================ */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  font-family:var(--font-display);font-weight:600;font-size:14.5px;letter-spacing:-.005em;
+  padding:13px 24px;border-radius:var(--r-sm);border:1.5px solid transparent;
+  transition:background .2s var(--ease), border-color .2s var(--ease), color .2s var(--ease),
+             transform .2s var(--ease), box-shadow .2s var(--ease);
+  white-space:nowrap;
+}
+.btn svg{width:16px;height:16px;flex-shrink:0;transition:transform .2s var(--ease);}
+.btn:hover{transform:translateY(-1px);}
+.btn:active{transform:translateY(0);}
+.btn:hover svg:not(.btn-static){transform:translateX(3px);}
+.btn-orange{background:var(--orange-500);color:#fff;box-shadow:0 1px 2px rgba(196,84,10,.2), 0 8px 20px -6px rgba(249,117,22,.5);}
+.btn-orange:hover{background:var(--orange-600);box-shadow:0 1px 2px rgba(196,84,10,.24), 0 12px 26px -6px rgba(249,117,22,.55);}
+.btn-ghost-light{border-color:rgba(255,255,255,.3);color:#fff;background:rgba(255,255,255,.06);backdrop-filter:blur(4px);}
+.btn-ghost-light:hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.55);}
+.btn-navy{background:var(--navy-900);color:#fff;}
+.btn-navy:hover{background:var(--navy-800);}
+.btn-outline-navy{border-color:var(--gray-300);color:var(--navy-900);background:#fff;}
+.btn-outline-navy:hover{border-color:var(--navy-900);background:var(--navy-050);}
+.btn-block{width:100%;}
+.btn-sm{padding:10px 18px;font-size:13.5px;}
+
+/* Text link with arrow */
+.link-arrow{
+  display:inline-flex;align-items:center;gap:7px;font-family:var(--font-display);
+  font-weight:600;font-size:14px;color:var(--navy-900);
+}
+.link-arrow svg{width:14px;height:14px;transition:transform .2s var(--ease);}
+.link-arrow:hover{color:var(--orange-600);}
+.link-arrow:hover svg{transform:translateX(3px);}
+.link-arrow--light{color:#fff;}
+.link-arrow--light:hover{color:var(--orange-400);}
+
+/* ============================================================
+   [NG] GLOBAL — CSS  →  styles.scss                                                              END
+   ============================================================ */
+
+/* ============================================================
+   [NG] HEADER — CSS  →  header.component.css (utility bar, navbar, dropdowns, mobile menu)        START
+   ============================================================ */
+/* ============================================================
+   Nav
+   ============================================================ */
+.navbar{
+  position:sticky;top:0;z-index:60;background:rgba(255,255,255,.88);
+  backdrop-filter:saturate(180%) blur(14px);
+  border-bottom:1px solid var(--gray-200);
+  transition:box-shadow .25s var(--ease), background .25s var(--ease);
+}
+.navbar.is-stuck{box-shadow:0 1px 0 var(--gray-200), 0 12px 30px -18px rgba(6,22,48,.4);background:rgba(255,255,255,.96);}
+.navbar .container{display:flex;align-items:center;justify-content:space-between;height:74px;gap:24px;}
+.brand{display:flex;align-items:center;gap:12px;}
+.brand-mark{height:44px;width:auto;flex-shrink:0;}
+.brand-text .l1{font-family:var(--font-display);font-weight:600;font-size:13.5px;color:var(--navy-900);display:block;line-height:1.3;letter-spacing:-.01em;}
+.nav-links{display:flex;align-items:center;gap:4px;}
+.nav-links a{
+  font-size:14.5px;font-weight:500;color:var(--gray-700);padding:8px 14px;border-radius:var(--r-xs);
+  transition:color .15s, background .15s;
+}
+.nav-links a:hover{color:var(--navy-900);background:var(--navy-050);}
+.nav-cta{display:flex;align-items:center;gap:12px;}
+.menu-toggle{display:none;background:none;border:1.5px solid var(--gray-200);border-radius:var(--r-xs);padding:8px;line-height:0;}
+.menu-toggle svg{width:22px;height:22px;color:var(--navy-900);}
+.mobile-menu{
+  display:flex;position:fixed;top:0;right:0;bottom:0;width:min(320px,84vw);z-index:100;
+  background:#fff;box-shadow:-12px 0 40px rgba(6,22,48,.22);
+  padding:22px;flex-direction:column;gap:2px;transform:translateX(100%);
+  transition:transform .3s var(--ease);visibility:hidden;overflow-y:auto;
+}
+.mobile-menu.open{transform:translateX(0);visibility:visible;}
+.mobile-menu a:not(.btn){padding:14px 6px;font-size:15px;font-weight:500;color:var(--navy-900);border-bottom:1px solid var(--gray-100);}
+.mobile-menu > .btn{margin-top:20px;}
+.mobile-menu-close{align-self:flex-end;background:none;border:none;padding:6px;line-height:0;}
+.mobile-menu-close svg{width:24px;height:24px;color:var(--navy-900);}
+.menu-scrim{
+  position:fixed;inset:0;background:rgba(6,22,48,.5);z-index:90;backdrop-filter:blur(2px);
+  opacity:0;visibility:hidden;transition:opacity .3s var(--ease), visibility .3s;
+}
+.menu-scrim.open{opacity:1;visibility:visible;}
+
+/* ---- Nav dropdowns: Services / Support ---- */
+.nav-dd{position:relative;}
+.nav-dd-trigger{
+  display:inline-flex;align-items:center;gap:6px;background:none;border:none;
+  font-family:var(--font-body);font-size:14.5px;font-weight:500;color:var(--gray-700);
+  padding:8px 14px;border-radius:var(--r-xs);transition:color .15s, background .15s;
+}
+.nav-dd-trigger svg{width:13px;height:13px;transition:transform .2s var(--ease);}
+.nav-dd-trigger:hover{color:var(--navy-900);background:var(--navy-050);}
+.nav-dd.open .nav-dd-trigger,
+.nav-dd:focus-within .nav-dd-trigger{color:var(--navy-900);background:var(--navy-050);}
+.nav-dd.open .nav-dd-trigger svg,
+.nav-dd:focus-within .nav-dd-trigger svg{transform:rotate(180deg);}
+
+.nav-dd-panel{
+  position:absolute;top:calc(100% + 14px);left:50%;transform:translate(-50%,8px);
+  background:#fff;border-radius:var(--r-lg);box-shadow:var(--shadow-lg);border:1px solid var(--gray-200);
+  padding:22px;z-index:70;width:min(560px, 82vw);
+  opacity:0;visibility:hidden;pointer-events:none;
+  transition:opacity .18s var(--ease), transform .18s var(--ease), visibility .18s;
+}
+.nav-dd-panel--narrow{width:270px;}
+.nav-dd.open .nav-dd-panel,
+.nav-dd:focus-within .nav-dd-panel{
+  opacity:1;visibility:visible;pointer-events:auto;transform:translate(-50%,0);
+}
+.nav-dd-eyebrow{
+  display:block;font-family:var(--font-display);font-weight:700;font-size:11px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--orange-600);margin-bottom:14px;
+}
+.nav-dd-grid{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px;}
+.nav-dd-item{
+  display:flex;align-items:flex-start;gap:12px;padding:10px;border-radius:var(--r-sm);
+  transition:background .15s;
+}
+.nav-dd-item:hover{background:var(--navy-050);}
+.nav-dd-item--stack{grid-column:1 / -1;align-items:center;}
+.nav-dd-icon{
+  width:38px;height:38px;border-radius:10px;flex-shrink:0;display:flex;align-items:center;justify-content:center;
+  background:var(--navy-050);color:var(--navy-900);
+}
+.nav-dd-icon svg{width:17px;height:17px;}
+.nav-dd-item strong{display:block;font-family:var(--font-display);font-size:13.5px;font-weight:600;color:var(--navy-900);}
+.nav-dd-item small{display:block;font-size:12px;color:var(--gray-500);margin-top:2px;line-height:1.4;}
+.nav-dd-item small.nav-dd-tag{color:var(--orange-600);font-weight:600;margin-top:3px;}
+
+/* ---- Mobile accordion (Services / Support) ---- */
+.mm-dd{border-bottom:1px solid var(--gray-100);}
+.mm-dd summary{
+  padding:14px 6px;font-size:15px;font-weight:500;color:var(--navy-900);cursor:pointer;
+  list-style:none;display:flex;align-items:center;justify-content:space-between;
+}
+.mm-dd summary::-webkit-details-marker{display:none;}
+.mm-dd summary::after{
+  content:"";width:9px;height:9px;border-right:2px solid var(--gray-400);border-bottom:2px solid var(--gray-400);
+  transform:rotate(45deg);transition:transform .2s var(--ease);
+}
+.mm-dd[open] summary::after{transform:rotate(-135deg);}
+.mm-dd-list{display:flex;flex-direction:column;padding:0 0 10px;}
+.mm-dd-list a{padding:10px 6px;font-size:14px;font-weight:500;color:var(--navy-900);border-bottom:none;}
+.mm-dd-list a small{display:block;font-size:12px;font-weight:400;color:var(--gray-500);margin-top:2px;}
+.mm-dd-list a small.nav-dd-tag{color:var(--orange-600);font-weight:600;}
+
+/* ============================================================
+   [NG] HEADER — CSS  →  header.component.css                                                     END
+   ============================================================ */
+
+/* ============================================================
+   [NG] HOME — CSS  →  home.component.css (hero, services, impact, connect, resources, etc.)       START
+   ============================================================ */
+/* ============================================================
+   Hero
+   ============================================================ */
+.hero{position:relative;color:#fff;overflow:hidden;background:var(--navy-900);isolation:isolate;}
+.hero-bg{
+  position:absolute;inset:0;background-size:cover;background-position:center 38%;
+  transform:scale(1.04);
+}
+.hero-scrim{
+  position:absolute;inset:0;
+  background:
+    linear-gradient(180deg, rgba(6,18,40,.86) 0%, rgba(6,18,40,.62) 46%, rgba(6,18,40,.92) 100%),
+    radial-gradient(80% 60% at 50% 40%, rgba(29,74,134,.35), transparent 70%);
+}
+.hero-grid{
+  position:absolute;inset:0;opacity:.4;
+  background-image:linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),
+                   linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+  background-size:76px 76px;
+  mask-image:radial-gradient(75% 60% at 50% 45%, #000 20%, transparent 100%);
+}
+.hero-content{position:relative;z-index:2;padding:112px 20px 96px;}
+.hero-inner{max-width:720px;margin:0 auto;text-align:center;display:flex;flex-direction:column;align-items:center;}
+.hero h1{
+  font-size:clamp(38px,5.2vw,60px);font-weight:600;color:#fff;margin-top:22px;
+  letter-spacing:-.03em;line-height:1.08;
+}
+.hero h1 em{font-family:var(--font-serif);font-style:italic;font-weight:400;color:var(--orange-400);letter-spacing:-.01em;}
+.hero p.lead{margin-top:22px;font-size:17px;line-height:1.7;color:#cfd9ec;max-width:560px;}
+.hero-ctas{display:flex;gap:12px;margin-top:34px;flex-wrap:wrap;justify-content:center;}
+
+/* Hero base strip — trust signals sitting on the hero edge */
+.hero-strip{
+  position:relative;z-index:2;border-top:1px solid rgba(255,255,255,.12);
+  background:rgba(6,18,40,.5);backdrop-filter:blur(6px);
+}
+.hero-strip .container{display:grid;grid-template-columns:repeat(4,1fr);}
+.hero-stat{padding:24px 26px;border-left:1px solid rgba(255,255,255,.1);}
+.hero-stat:first-child{border-left:none;padding-left:0;}
+.hero-stat dt{font-size:12.5px;color:#93a4c2;letter-spacing:.02em;}
+.hero-stat dd{margin:4px 0 0;font-family:var(--font-display);font-weight:600;font-size:15px;color:#fff;letter-spacing:-.01em;}
+
+/* ============================================================
+   Mission / Vision
+   ============================================================ */
+.mv-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.mv-card{
+  background:#fff;border:1px solid var(--gray-200);border-radius:var(--r-lg);
+  padding:34px;box-shadow:var(--shadow-xs);position:relative;overflow:hidden;
+}
+.mv-card::before{content:"";position:absolute;top:0;left:0;width:3px;height:100%;background:var(--navy-900);}
+.mv-card.vision::before{background:var(--orange-500);}
+.mv-card .icn{
+  width:40px;height:40px;border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;
+  margin-bottom:20px;background:var(--navy-050);color:var(--navy-900);
+}
+.mv-card.vision .icn{background:var(--orange-050);color:var(--orange-600);}
+.mv-card .icn svg{width:19px;height:19px;}
+.mv-card h3{font-size:19px;font-weight:600;margin-bottom:10px;}
+.mv-card p{color:var(--gray-500);font-size:15px;line-height:1.7;}
+
+/* ============================================================
+   Ecosystem
+   ============================================================ */
+.ecosystem{background:var(--navy-900);color:#fff;position:relative;overflow:hidden;}
+.ecosystem::before{
+  content:"";position:absolute;inset:0;
+  background-image:radial-gradient(circle at 16% 24%, rgba(249,117,22,.16), transparent 46%),
+                   radial-gradient(circle at 86% 76%, rgba(255,255,255,.06), transparent 42%);
+}
+.eco-grid{position:relative;display:grid;grid-template-columns:.95fr 1.05fr;gap:64px;align-items:center;}
+.eco-copy h2{color:#fff;font-size:clamp(28px,3vw,38px);margin-top:16px;font-weight:600;}
+.eco-copy p{color:#b9c6dc;margin-top:16px;font-size:16px;max-width:460px;line-height:1.7;}
+.eco-copy .btn{margin-top:30px;}
+
+.wheel-wrap{position:relative;width:100%;max-width:440px;aspect-ratio:1/1;margin:0 auto;}
+.wheel-ring{position:absolute;inset:9%;border-radius:50%;border:1.5px dashed rgba(249,117,22,.4);}
+.wheel-ring::before{content:"";position:absolute;inset:-1px;border-radius:50%;border:1px solid rgba(255,255,255,.1);}
+.wheel-center{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:33%;aspect-ratio:1/1;border-radius:50%;
+  background:radial-gradient(circle at 34% 28%, var(--navy-700), var(--navy-950));
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  box-shadow:0 0 0 8px rgba(255,255,255,.04), 0 20px 40px rgba(0,0,0,.4);text-align:center;
+}
+.wheel-center .mark{width:28%;margin-bottom:4px;}
+.wheel-center span{font-family:var(--font-display);font-weight:600;font-size:clamp(14px,2.2vw,19px);letter-spacing:.08em;}
+.wheel-node{position:absolute;width:132px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:9px;transform:translate(-50%,-50%);}
+.wheel-node .node-icon{
+  width:48px;height:48px;border-radius:var(--r-md);background:#fff;color:var(--navy-900);
+  display:flex;align-items:center;justify-content:center;box-shadow:0 12px 24px -8px rgba(0,0,0,.5);
+}
+.wheel-node .node-icon svg{width:21px;height:21px;}
+.wheel-node span{font-size:12.5px;font-weight:600;color:#e6ecf7;line-height:1.35;}
+.wheel-node.n-top{top:2%;left:50%;}
+.wheel-node.n-right{top:50%;left:98%;}
+.wheel-node.n-bottom{top:98%;left:50%;}
+.wheel-node.n-left{top:50%;left:2%;}
+
+/* ============================================================
+   Journey
+   ============================================================ */
+.journey-track{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;position:relative;}
+.journey-track::before{
+  content:"";position:absolute;top:25px;left:7%;right:7%;height:1.5px;
+  background:repeating-linear-gradient(90deg, var(--gray-300) 0 6px, transparent 6px 12px);
+}
+.journey-step{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 4px;}
+.journey-step .dot{
+  width:52px;height:52px;border-radius:50%;background:#fff;border:1.5px solid var(--gray-300);
+  display:flex;align-items:center;justify-content:center;color:var(--navy-900);margin-bottom:16px;
+  transition:border-color .2s var(--ease), color .2s var(--ease), transform .2s var(--ease);
+}
+.journey-step .dot svg{width:21px;height:21px;}
+.journey-step:hover .dot{border-color:var(--orange-500);color:var(--orange-600);transform:translateY(-2px);}
+.journey-step h5{font-size:14px;font-weight:600;}
+.journey-step p{font-size:12.5px;color:var(--gray-500);margin-top:4px;line-height:1.5;}
+
+/* ============================================================
+   Services — signature card
+   ============================================================ */
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+.svc-card{
+  position:relative;display:flex;flex-direction:column;border-radius:var(--r-md);
+  transition:transform .25s var(--ease);
+}
+.svc-card:hover{transform:translateY(-5px);}
+.svc-cap{
+  position:relative;height:104px;border-radius:var(--r-md) var(--r-md) 0 0;padding:18px 20px;overflow:hidden;
+  background:linear-gradient(145deg, var(--navy-950) 0%, var(--navy-700) 100%);
+}
+.svc-cap::after{
+  content:"";position:absolute;inset:0;opacity:.5;
+  background-image:radial-gradient(circle at 88% 10%, rgba(255,255,255,.14), transparent 55%);
+}
+.svc-card.warm .svc-cap{background:linear-gradient(145deg, var(--orange-700) 0%, var(--orange-500) 100%);}
+.svc-cap-icon{
+  position:relative;z-index:1;width:42px;height:42px;border-radius:var(--r-sm);
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  transition:background .25s var(--ease), transform .25s var(--ease);
+}
+.svc-card:hover .svc-cap-icon{background:rgba(255,255,255,.2);transform:translateY(-2px);}
+.svc-cap-icon svg{width:20px;height:20px;}
+.svc-cap-num{
+  position:absolute;top:10px;right:20px;z-index:1;
+  font-family:var(--font-serif);font-style:italic;font-weight:400;font-size:32px;
+  color:rgba(255,255,255,.3);letter-spacing:.02em;
+}
+.svc-panel{
+  position:relative;z-index:2;margin-top:-16px;flex:1;display:flex;flex-direction:column;
+  background:#fff;border:1px solid var(--gray-200);border-radius:var(--r-md);
+  box-shadow:var(--shadow-sm);padding:22px 22px 24px;
+  transition:box-shadow .25s var(--ease), border-color .25s var(--ease);
+}
+.svc-card:hover .svc-panel{box-shadow:var(--shadow-md);border-color:var(--gray-300);}
+.svc-panel h3{font-family:var(--font-serif);font-weight:600;font-size:20px;letter-spacing:0;line-height:1.25;}
+.svc-tag{color:var(--orange-600);font-weight:600;font-size:13.5px;line-height:1.5;margin-top:8px;}
+.svc-desc{color:var(--gray-500);font-size:13.8px;line-height:1.65;margin-top:10px;flex:1;}
+.svc-foot{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  margin-top:18px;padding-top:16px;border-top:1px solid var(--gray-100);
+}
+.svc-owner{font-size:11px;font-weight:600;letter-spacing:.04em;color:var(--gray-400);text-transform:uppercase;}
+.svc-badge{
+  display:inline-flex;align-items:center;font-family:var(--font-display);font-weight:700;font-size:10.5px;
+  letter-spacing:.06em;text-transform:uppercase;color:#fff;background:var(--orange-500);border-radius:999px;padding:5px 12px;
+}
+.svc-go{
+  width:32px;height:32px;border-radius:50%;border:1.5px solid var(--gray-200);flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;color:var(--navy-900);
+  transition:background .2s var(--ease), border-color .2s var(--ease), color .2s var(--ease);
+}
+.svc-go svg{width:14px;height:14px;transition:transform .2s var(--ease);}
+.svc-card:hover .svc-go{background:var(--orange-500);border-color:var(--orange-500);color:#fff;}
+.svc-card:hover .svc-go svg{transform:translateX(2px);}
+
+/* ============================================================
+   Appointment
+   ============================================================ */
+.appointment{background:var(--navy-950);color:#fff;position:relative;overflow:hidden;}
+.appointment::before{
+  content:"";position:absolute;inset:0;
+  background-image:radial-gradient(circle at 8% 10%, rgba(249,117,22,.2), transparent 40%),
+                   radial-gradient(circle at 92% 90%, rgba(29,74,134,.5), transparent 45%);
+}
+.appointment .container{position:relative;z-index:1;}
+.appt-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
+.appt-copy h2{color:#fff;font-size:clamp(28px,3vw,38px);margin-top:16px;font-weight:600;}
+.appt-copy > p{color:#b9c6dc;margin-top:16px;font-size:16px;max-width:440px;line-height:1.7;}
+.appt-actions{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap;align-items:center;}
+.appt-meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:26px;}
+.appt-meta span{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:#8fa0bd;}
+.appt-meta svg{width:14px;height:14px;color:var(--orange-400);flex-shrink:0;}
+
+/* Booking card — the "ledger" of who you can meet */
+.appt-card{
+  background:#fff;border-radius:var(--r-lg);box-shadow:var(--shadow-lg);color:var(--gray-900);
+  overflow:hidden;
+}
+.appt-card-head{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:18px 24px;border-bottom:1px solid var(--gray-200);background:var(--mist);
+}
+.appt-card-head h3{font-size:14px;font-weight:600;}
+.appt-card-head .badge{
+  display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;letter-spacing:.04em;
+  text-transform:uppercase;color:var(--gray-500);background:#fff;border:1px solid var(--gray-200);
+  border-radius:999px;padding:5px 11px;
+}
+.appt-card-head .badge svg{width:11px;height:11px;}
+.appt-rows{padding:6px 0;}
+.appt-row{
+  display:flex;align-items:center;gap:14px;padding:14px 24px;position:relative;
+  transition:background .18s var(--ease);
+}
+.appt-row + .appt-row::before{
+  content:"";position:absolute;top:0;left:70px;right:24px;height:1px;background:var(--gray-100);
+}
+.appt-row:hover{background:var(--orange-050);}
+.appt-row .icn{
+  width:36px;height:36px;border-radius:var(--r-sm);background:var(--navy-050);color:var(--navy-800);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  transition:background .18s var(--ease), color .18s var(--ease);
+}
+.appt-row:hover .icn{background:var(--orange-500);color:#fff;}
+.appt-row .icn svg{width:17px;height:17px;}
+.appt-row h4{font-size:14px;font-weight:600;}
+.appt-row p{font-size:12.5px;color:var(--gray-500);margin-top:2px;line-height:1.45;}
+.appt-row .chev{width:15px;height:15px;color:var(--gray-300);margin-left:auto;flex-shrink:0;transition:transform .18s var(--ease), color .18s var(--ease);}
+.appt-row:hover .chev{color:var(--orange-500);transform:translateX(3px);}
+.appt-card-foot{
+  display:flex;align-items:center;gap:9px;padding:14px 24px;border-top:1px solid var(--gray-200);
+  background:var(--mist);font-size:12.5px;color:var(--gray-500);
+}
+.appt-card-foot svg{width:14px;height:14px;color:var(--gray-400);flex-shrink:0;}
+
+/* ============================================================
+   Impact
+   ============================================================ */
+.impact{background:var(--navy-900);color:#fff;}
+.impact-head{max-width:600px;}
+.impact-head h2{color:#fff;font-size:clamp(26px,2.8vw,36px);margin-top:16px;font-weight:600;}
+.impact-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  margin-top:48px;border-top:1px solid rgba(255,255,255,.12);border-left:1px solid rgba(255,255,255,.12);
+}
+.impact-item{
+  padding:32px 28px;border-right:1px solid rgba(255,255,255,.12);border-bottom:1px solid rgba(255,255,255,.12);
+  transition:background .2s var(--ease);
+}
+.impact-item:hover{background:rgba(255,255,255,.03);}
+.impact-item .num{
+  font-family:var(--font-display);font-weight:600;font-size:clamp(30px,3.4vw,42px);
+  color:var(--orange-500);letter-spacing:-.03em;line-height:1;
+}
+.impact-item .label{font-size:13.5px;color:#a8b7d0;margin-top:10px;line-height:1.45;}
+
+.impact-item .num{display:flex;align-items:baseline;gap:2px;}
+.impact-item .num .suffix{font-size:.62em;color:var(--orange-500);}
+.impact-bar{display:block;margin-top:14px;height:3px;width:100%;background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden;}
+.impact-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--orange-600),var(--orange-400));border-radius:99px;transition:width 1.1s cubic-bezier(.16,1,.3,1);}
+.impact-item.in .impact-bar i{width:var(--w,0%);}
+
+.impact-story{
+  margin-top:32px;font-family:var(--font-serif);font-style:italic;font-size:17px;color:#cfd9ec;max-width:640px;
+}
+
+/* ============================================================
+   Quote
+   ============================================================ */
+.quote-band{padding:88px 0;text-align:center;}
+.quote-band blockquote{
+  margin:0;font-family:var(--font-serif);font-weight:400;font-size:clamp(22px,2.8vw,32px);
+  color:var(--navy-900);max-width:800px;margin-inline:auto;line-height:1.4;letter-spacing:-.01em;
+}
+.quote-band .rule{width:36px;height:2px;background:var(--orange-500);margin:0 auto 28px;border-radius:2px;}
+.quote-band cite{
+  display:block;margin-top:24px;font-style:normal;font-family:var(--font-display);
+  font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gray-400);font-weight:600;
+}
+
+/* ============================================================
+   Connect
+   ============================================================ */
+.connect-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:center;}
+.connect-media{position:relative;border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow-md);min-height:420px;}
+.connect-media img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;}
+.connect-badge{
+  position:absolute;left:16px;bottom:16px;z-index:2;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);
+  border-radius:var(--r-sm);padding:12px 16px;box-shadow:var(--shadow-sm);max-width:calc(100% - 32px);
+}
+.connect-badge strong{display:block;font-family:var(--font-display);color:var(--navy-900);font-size:13.5px;font-weight:600;}
+.connect-badge span{font-size:12px;color:var(--gray-500);}
+.connect-copy h2{font-size:clamp(26px,2.8vw,36px);margin-top:16px;font-weight:600;}
+.connect-copy > p{color:var(--gray-500);margin-top:16px;font-size:16px;max-width:460px;line-height:1.7;}
+.connect-list{margin-top:12px;}
+.connect-item{display:flex;gap:16px;align-items:center;padding:20px 0;border-bottom:1px solid var(--gray-200);}
+.connect-item:last-child{border-bottom:none;}
+.connect-item .icn{
+  width:40px;height:40px;border-radius:var(--r-sm);background:var(--orange-050);color:var(--orange-600);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .2s var(--ease), color .2s var(--ease);
+}
+.connect-item:hover .icn{background:var(--orange-500);color:#fff;}
+.connect-item .icn svg{width:18px;height:18px;}
+.connect-item h4{font-size:15px;font-weight:600;}
+.connect-item p{font-size:13.5px;color:var(--gray-500);margin-top:3px;line-height:1.55;}
+.connect-item .svc-go{margin-left:auto;}
+.connect-item:hover .svc-go{background:var(--orange-500);border-color:var(--orange-500);color:#fff;}
+
+/* ============================================================
+   Resources ticker
+   ============================================================ */
+.util-strip{background:var(--navy-950);}
+.util-ticker{display:flex;}
+.ticker-item{
+  flex:1;display:flex;align-items:center;gap:13px;padding:24px 20px;position:relative;
+  border-left:1px solid rgba(255,255,255,.1);
+}
+.ticker-item:first-child{border-left:none;padding-left:0;}
+.ticker-item:last-child{padding-right:0;}
+.ticker-item::before{
+  content:"";position:absolute;inset:0;z-index:-1;border-radius:var(--r-xs);
+  background:rgba(255,255,255,.04);opacity:0;transition:opacity .18s var(--ease);
+}
+.ticker-item:hover::before{opacity:1;}
+.ticker-item:first-child::before{left:-14px;}
+.ticker-item:last-child::before{right:-14px;}
+.ticker-item .icn{
+  width:38px;height:38px;border-radius:var(--r-sm);background:rgba(249,117,22,.14);color:var(--orange-400);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.ticker-item .icn svg{width:17px;height:17px;}
+.ticker-text h5{color:#fff;font-size:13.5px;font-weight:600;}
+.ticker-text span{font-size:12px;color:#8697b6;display:block;margin-top:2px;line-height:1.4;}
+.ticker-item .chev{width:15px;height:15px;color:#5d6f96;margin-left:auto;flex-shrink:0;transition:transform .18s var(--ease), color .18s var(--ease);}
+.ticker-item:hover .chev{transform:translateX(3px);color:var(--orange-400);}
+
+/* ============================================================
+   [NG] HOME — CSS  →  home.component.css                                                         END
+   ============================================================ */
+
+/* ============================================================
+   [NG] FOOTER — CSS  →  footer.component.css                                                     START
+   ============================================================ */
+/* ============================================================
+   Footer
+   ============================================================ */
+footer{background:var(--navy-950);color:#b9c6dc;padding-top:72px;}
+.foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:48px;padding-bottom:48px;border-bottom:1px solid rgba(255,255,255,.1);}
+.foot-brand{display:flex;gap:12px;margin-bottom:18px;}
+.foot-brand .brand-mark{width:40px;height:40px;}
+.foot-brand h4{color:#fff;font-size:14px;}
+.foot-brand span{font-size:11.5px;color:#8697b6;}
+.foot-col p.desc{font-size:13.5px;line-height:1.75;color:#a2b1cb;max-width:290px;}
+.foot-social{display:flex;gap:8px;margin-top:20px;}
+.foot-social a{
+  width:34px;height:34px;border-radius:var(--r-xs);background:rgba(255,255,255,.07);
+  display:flex;align-items:center;justify-content:center;transition:background .18s var(--ease), transform .18s var(--ease);
+}
+.foot-social a:hover{background:var(--orange-500);transform:translateY(-2px);}
+.foot-social svg{width:15px;height:15px;}
+.foot-col h5{color:#fff;font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:18px;}
+.foot-col ul{display:flex;flex-direction:column;gap:11px;}
+.foot-col a{font-size:13.5px;color:#a2b1cb;transition:color .15s;}
+.foot-col a:hover{color:var(--orange-400);}
+.foot-contact li{display:flex;gap:10px;font-size:13.5px;color:#a2b1cb;align-items:flex-start;line-height:1.55;}
+.foot-contact svg{width:15px;height:15px;color:var(--orange-400);flex-shrink:0;margin-top:3px;}
+.foot-bottom{display:flex;justify-content:space-between;align-items:center;padding:22px 0;font-size:12.5px;color:#7d8dab;flex-wrap:wrap;gap:10px;}
+.foot-bottom a{color:#7d8dab;}
+.foot-bottom a:hover{color:var(--orange-400);}
+
+/* ============================================================
+   [NG] FOOTER — CSS  →  footer.component.css                                                     END
+   ============================================================ */
+
+/* ============================================================
+   [NG] GLOBAL — CSS  →  styles.scss
+   (shared .reveal utility + responsive breakpoints below mix rules from
+   header/home/footer — split each block out to its own component's CSS
+   file when migrating; grouped here only because they share breakpoints) START
+   ============================================================ */
+/* ============================================================
+   Reveal on scroll
+   ============================================================ */
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s var(--ease), transform .6s var(--ease);}
+.reveal.in{opacity:1;transform:none;}
+
+/* ============================================================
+   Responsive
+   ============================================================ */
+@media(max-width:1080px){
+  .eco-grid{grid-template-columns:1fr;gap:48px;}
+  .appt-grid{grid-template-columns:1fr;gap:40px;}
+  .connect-grid{grid-template-columns:1fr;gap:32px;}
+  .connect-media{min-height:280px;}
+  .foot-grid{grid-template-columns:1fr 1fr;gap:36px;}
+}
+@media(max-width:960px){
+  .nav-links{display:none;}
+  .menu-toggle{display:flex;}
+  .nav-cta .btn-orange{display:none;}
+  .services-grid{grid-template-columns:repeat(2,1fr);}
+  .impact-grid{grid-template-columns:repeat(2,1fr);}
+  .journey-track{grid-template-columns:repeat(4,1fr);row-gap:36px;}
+  .journey-track::before{display:none;}
+  .hero-strip .container{grid-template-columns:repeat(2,1fr);}
+  .hero-stat{padding:20px 22px;}
+  .hero-stat:nth-child(odd){border-left:none;padding-left:0;}
+  .hero-stat:nth-child(n+3){border-top:1px solid rgba(255,255,255,.1);}
+}
+@media(max-width:760px){
+  .container{padding:0 22px;}
+  .section{padding:64px 0;}
+  .section--tight{padding:52px 0;}
+  .section-head{margin-bottom:36px;}
+  .hero-content{padding:72px 20px 60px;}
+  .hero-ctas .btn{flex:1 1 auto;}
+  .mv-grid{grid-template-columns:1fr;}
+  .services-grid{grid-template-columns:1fr;}
+  .impact-grid{grid-template-columns:1fr;}
+  .journey-track{grid-template-columns:1fr;row-gap:0;}
+  .journey-step{
+    display:grid;grid-template-columns:52px 1fr;column-gap:16px;row-gap:2px;
+    text-align:left;padding:0 0 28px;
+  }
+  .journey-step .dot{grid-column:1;grid-row:1 / 3;margin-bottom:0;}
+  .journey-step h5{grid-column:2;grid-row:1;}
+  .journey-step p{grid-column:2;grid-row:2;}
+  .journey-step:not(:last-child)::after{
+    content:"";position:absolute;left:25px;top:52px;bottom:0;width:1.5px;
+    background:repeating-linear-gradient(180deg, var(--gray-300) 0 6px, transparent 6px 12px);
+  }
+  .journey-step:last-child{padding-bottom:0;}
+  .quote-band{padding:64px 0;}
+  .util-ticker{flex-direction:column;}
+  .ticker-item{border-left:none;padding:18px 0;border-top:1px solid rgba(255,255,255,.1);}
+  .ticker-item:first-child{border-top:none;}
+  .foot-grid{grid-template-columns:1fr;gap:32px;}
+  .wheel-ring{display:none;}
+  .wheel-center{display:none;}
+  .wheel-wrap{max-width:100%;aspect-ratio:auto;display:grid;grid-template-columns:repeat(2,1fr);gap:14px;}
+  .wheel-node{position:static !important;transform:none !important;width:auto;flex-direction:column;text-align:center;gap:10px;margin-bottom:0;
+    border:1px solid rgba(255,255,255,.16);border-radius:var(--r-md);padding:22px 14px;}
+  .wheel-node .node-icon{width:42px;height:42px;flex-shrink:0;box-shadow:none;}
+  .appt-row{padding:14px 18px;}
+  .appt-row + .appt-row::before{left:60px;right:18px;}
+  .appt-card-head,.appt-card-foot{padding:14px 18px;}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto;}
+  *,*::before,*::after{animation-duration:.001ms !important;transition-duration:.001ms !important;}
+  .reveal{opacity:1;transform:none;}
+}
+/* ============================================================
+   [NG] GLOBAL — CSS  →  styles.scss                                                              END
+   ============================================================ */
+</style>
+<style id="seec-team">
+/* ============================================================
+   [NG] HOME — CSS  →  home.component.css (continued — team section)                              START
+   ============================================================ */
+.team-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:20px;}
+.team-card{background:#fff;border:1px solid var(--gray-200);border-radius:var(--r-md);
+  padding:26px 22px 22px;display:flex;flex-direction:column;box-shadow:var(--shadow-xs);
+  transition:transform .22s var(--ease), box-shadow .22s var(--ease), border-color .22s var(--ease);}
+.team-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);border-color:var(--gray-300);}
+.team-av{width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-serif);font-size:25px;font-weight:600;color:#fff;
+  background:linear-gradient(145deg,var(--navy-950),var(--navy-700));margin-bottom:18px;}
+.team-card:nth-child(even) .team-av{background:linear-gradient(145deg,var(--orange-700),var(--orange-500));}
+.team-cat{font-family:var(--font-display);font-size:10.5px;font-weight:600;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--orange-600);}
+.team-card h3{font-size:16.5px;font-weight:600;margin-top:9px;letter-spacing:-.01em;}
+.team-card p{font-size:13px;color:var(--gray-500);margin-top:5px;flex:1;line-height:1.55;}
+.team-card .link-arrow{margin-top:18px;padding-top:15px;border-top:1px solid var(--gray-100);font-size:13px;}
+@media(max-width:1080px){.team-grid{grid-template-columns:repeat(3,1fr);}}
+@media(max-width:760px){.team-grid{grid-template-columns:1fr;}}
+/* ============================================================
+   [NG] HOME — CSS  →  home.component.css (continued — team section)                              END
+   ============================================================ */
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ================================================================
+     [NG] HEADER — HTML  →  header.component.html (utility bar, navbar,
+     Services/Support dropdowns, profile menu, mobile drawer)      START
+     ================================================================ -->
+
+<!-- ============ Navbar ============ -->
+<nav class="navbar" id="navbar" aria-label="Main">
+  <div class="container">
+    <a href="#overview" class="brand" aria-label="SEEC home">
+      <img class="brand-mark" src="data:image/png;base64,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" alt="Prince Mohammad Bin Fahd University">
+      <span class="brand-text">
+        <span class="l1">Student Excellence &amp;<br>Empowerment Center</span>
+      </span>
+    </a>
+    <div class="nav-links">
+      <a href="#overview">Explore SEEC</a>
+
+      <div class="nav-dd">
+        <button type="button" class="nav-dd-trigger" aria-haspopup="true" aria-expanded="false">
+          Services
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="nav-dd-panel">
+          <span class="nav-dd-eyebrow">SEEC Services</span>
+          <div class="nav-dd-grid">
+            <a href="first-year-experience.html" class="nav-dd-item">
+              <span class="nav-dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M16.2 7.8l-2.2 6.4-6.4 2.2 2.2-6.4z"/></svg></span>
+              <span><strong>First-Year Experience</strong><small>Orientation, mentors &amp; success tools</small></span>
+            </a>
+            <a href="services-info.html#peer-tutoring" class="nav-dd-item">
+              <span class="nav-dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+              <span><strong>Peer Tutoring</strong><small>Book a session with a trained tutor</small></span>
+            </a>
+            <a href="services-info.html#wellbeing" class="nav-dd-item">
+              <span class="nav-dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 1 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg></span>
+              <span><strong>Wellbeing &amp; Accessibility Support</strong><small>Confidential counseling &amp; accessibility</small></span>
+            </a>
+            <a href="services-info.html#leadership" class="nav-dd-item">
+              <span class="nav-dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14.5L7 22l5-3 5 3-1.5-7.5"/></svg></span>
+              <span><strong>Leadership Academy</strong><small>Build skills &amp; leadership evidence</small></span>
+            </a>
+            <a href="services-info.html#advising-hub" class="nav-dd-item">
+              <span class="nav-dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
+              <span><strong>Student Advising Hub</strong><small>Registration, Degree Works &amp; advising</small></span>
+            </a>
+            <a href="services-info.html#student-jobs" class="nav-dd-item">
+              <span class="nav-dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></span>
+              <span><strong>Part-Time Jobs / Student Employment</strong><small>Banner workflow &amp; campus employment</small></span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-dd">
+        <button type="button" class="nav-dd-trigger" aria-haspopup="true" aria-expanded="false">
+          Support
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="nav-dd-panel nav-dd-panel--narrow">
+          <span class="nav-dd-eyebrow">Get Support</span>
+          <a href="parent-support.html" class="nav-dd-item nav-dd-item--stack">
+            <span class="nav-dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+            <span><strong>Parent Support</strong></span>
+          </a>
+          <a href="#" class="nav-dd-item nav-dd-item--stack" id="studentSupportNavLink">
+            <span class="nav-dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/></svg></span>
+            <span><strong>Student Support</strong></span>
+          </a>
+        </div>
+      </div>
+
+      <a href="#footer">Contact Us</a>
+    </div>
+    <div class="nav-cta">
+      <a href="#appointment" class="btn btn-orange btn-sm">
+        Schedule an appointment
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div class="menu-scrim" id="menuScrim"></div>
+<nav class="mobile-menu" id="mobileMenu" aria-label="Mobile">
+  <button class="mobile-menu-close" id="menuClose" aria-label="Close menu">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+  </button>
+  <a href="#overview">Explore SEEC</a>
+
+  <details class="mm-dd">
+    <summary>Services</summary>
+    <div class="mm-dd-list">
+      <a href="first-year-experience.html">First-Year Experience<small>Orientation, mentors &amp; success tools</small></a>
+      <a href="services-info.html#peer-tutoring">Peer Tutoring<small>Book a session with a trained tutor</small></a>
+      <a href="services-info.html#wellbeing">Wellbeing &amp; Accessibility Support<small>Confidential counseling &amp; accessibility</small></a>
+      <a href="services-info.html#leadership">Leadership Academy<small>Build skills &amp; leadership evidence</small></a>
+      <a href="services-info.html#advising-hub">Student Advising Hub<small>Registration, Degree Works &amp; advising</small></a>
+      <a href="services-info.html#student-jobs">Part-Time Jobs / Student Employment<small>Banner workflow &amp; campus employment</small></a>
+    </div>
+  </details>
+
+  <details class="mm-dd">
+    <summary>Support</summary>
+    <div class="mm-dd-list">
+      <a href="parent-support.html">Parent Support</a>
+      <a href="#" id="studentSupportNavLinkMobile">Student Support</a>
+    </div>
+  </details>
+
+  <a href="#footer">Contact Us</a>
+  <a href="#appointment" class="btn btn-orange btn-block">
+    Schedule an appointment
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+  </a>
+</nav>
+
+<!-- ================================================================
+     [NG] HEADER — HTML  →  header.component.html                  END
+     ================================================================ -->
+
+<!-- ================================================================
+     [NG] HOME — HTML  →  home.component.html (hero, mission/vision,
+     ecosystem, services, team, appointment, impact, connect,
+     resources ticker)                                             START
+     ================================================================ -->
+
+<main id="main">
+
+<!-- ============ Hero ============ -->
+<header class="hero" id="overview">
+  <div class="hero-bg" style="background-image:url('https://images.unsplash.com/photo-1576495199011-eb94736d05d6?auto=format&fit=crop&w=1800&q=80');"></div>
+  <div class="hero-scrim"></div>
+  <div class="hero-grid" aria-hidden="true"></div>
+
+  <div class="container hero-content">
+    <div class="hero-inner">
+      <span class="eyebrow eyebrow--light">Student Excellence &amp; Empowerment Center</span>
+      <h1>Excellence begins with <em>opportunity.</em></h1>
+      <p class="lead">One university-wide ecosystem for academic success, wellbeing, leadership, engagement, and career readiness.</p>
+      <div class="hero-ctas">
+        <a href="#services" class="btn btn-orange">
+          Explore SEEC
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a href="#appointment" class="btn btn-ghost-light">Schedule an appointment</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-strip">
+    <dl class="container">
+      <div class="hero-stat"><dt>Find your way</dt><dd>Six services, one front door</dd></div>
+      <div class="hero-stat"><dt>Book with</dt><dd>Advisers, tutors, counselors</dd></div>
+      <div class="hero-stat"><dt>Open</dt><dd>Sun – Thu, 9:00 AM – 5:00 PM</dd></div>
+      <div class="hero-stat"><dt>Need help now?</dt><dd><a class="link-arrow link-arrow--light" href="#appointment" style="font-size:15px;">Get support <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></dd></div>
+    </dl>
+  </div>
+</header>
+
+<!-- ============ Mission / Vision ============ -->
+<section class="section" id="about">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">About SEEC</span>
+      <h2>A foundation built on purpose</h2>
+      <p>Everything SEEC does is guided by two commitments: a mission we act on every day, and a vision we are building toward.</p>
+    </div>
+    <div class="mv-grid reveal">
+      <div class="mv-card">
+        <div class="icn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div>
+        <h3>Our mission</h3>
+        <p>To develop a student-centered ecosystem that provides personalized guidance, fosters wellbeing, promotes academic success, and ensures inclusivity through collaboration, technology, and continuous development.</p>
+      </div>
+      <div class="mv-card vision">
+        <div class="icn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div>
+        <h3>Our vision</h3>
+        <p>To empower every student to achieve their full potential through proactive support, cultivating a positive mindset toward both academic excellence and social responsibility.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Ecosystem ============ -->
+<section class="section ecosystem">
+  <div class="container eco-grid">
+    <div class="eco-copy reveal">
+      <span class="eyebrow eyebrow--light">The SEEC ecosystem</span>
+      <h2>One center, four pillars of support</h2>
+      <p>SEEC connects academic success, leadership development, career readiness, and personal wellbeing into a single, university-wide ecosystem — so wherever a student needs support, there is a clear path to it.</p>
+      <a href="#services" class="btn btn-orange">
+        See the services
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+    <div class="wheel-wrap reveal" aria-hidden="true">
+      <div class="wheel-ring"></div>
+      <div class="wheel-center">
+        <svg class="mark" viewBox="0 0 48 48" fill="none"><path d="M24 14L31 18.5V27.5L24 32L17 27.5V18.5L24 14Z" fill="#f97516"/></svg>
+        <span>SEEC</span>
+      </div>
+      <div class="wheel-node n-top">
+        <div class="node-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14.5L7 22l5-3 5 3-1.5-7.5"/></svg></div>
+        <span>Leadership development</span>
+      </div>
+      <div class="wheel-node n-right">
+        <div class="node-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></div>
+        <span>Career readiness</span>
+      </div>
+      <div class="wheel-node n-bottom">
+        <div class="node-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+        <span>Academic success</span>
+      </div>
+      <div class="wheel-node n-left">
+        <div class="node-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 1 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg></div>
+        <span>Wellbeing &amp; support</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Services ============ -->
+<section class="section section--mist" id="services">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">What we offer</span>
+      <h2>Our services</h2>
+      <p>Each service connects students, parents, faculty, and staff to the right people, programs, and resources at PMU.</p>
+    </div>
+    <div class="services-grid">
+
+      <a href="first-year-experience.html" class="svc-card reveal">
+        <div class="svc-cap">
+          <div class="svc-cap-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M16.2 7.8l-2.2 6.4-6.4 2.2 2.2-6.4z"/></svg></div>
+          <span class="svc-cap-num" aria-hidden="true">01</span>
+        </div>
+        <div class="svc-panel">
+          <h3>First-Year Experience</h3>
+          <p class="svc-tag">Supporting students as they transition, connect, and thrive.</p>
+          <p class="svc-desc">The journey from orientation onward — peer mentor support, important dates, Banner basics, and your first-year success checklist.</p>
+          <div class="svc-foot">
+            <span class="svc-owner">SEEC + Campus Life</span>
+            <span class="svc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </div>
+        </div>
+      </a>
+
+      <a href="services-info.html#peer-tutoring" class="svc-card warm reveal">
+        <div class="svc-cap">
+          <div class="svc-cap-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+          <span class="svc-cap-num" aria-hidden="true">02</span>
+        </div>
+        <div class="svc-panel">
+          <h3>Peer Tutoring Support</h3>
+          <p class="svc-tag">Get help from trained peer tutors in priority courses.</p>
+          <p class="svc-desc">Book tutoring, browse available sessions, submit a faculty referral, or apply to tutor a course you have mastered.</p>
+          <div class="svc-foot">
+            <span class="svc-owner">Tutorial Center</span>
+            <span class="svc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </div>
+        </div>
+      </a>
+
+      <a href="services-info.html#wellbeing" class="svc-card reveal">
+        <div class="svc-cap">
+          <div class="svc-cap-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 1 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg></div>
+          <span class="svc-cap-num" aria-hidden="true">03</span>
+        </div>
+        <div class="svc-panel">
+          <h3>Wellbeing &amp; Accessibility Support</h3>
+          <p class="svc-tag">A confidential pathway to wellbeing, accessibility, and learning support.</p>
+          <p class="svc-desc">Request support, see how referrals work, and read the guidance written for parents. Every request is handled with care.</p>
+          <div class="svc-foot">
+            <span class="svc-owner">SEEC + Counseling + LDU</span>
+            <span class="svc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </div>
+        </div>
+      </a>
+
+      <a href="services-info.html#leadership" class="svc-card warm reveal">
+        <div class="svc-cap">
+          <div class="svc-cap-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14.5L7 22l5-3 5 3-1.5-7.5"/></svg></div>
+          <span class="svc-cap-num" aria-hidden="true">04</span>
+        </div>
+        <div class="svc-panel">
+          <h3>Leadership Academy</h3>
+          <p class="svc-tag">Build your skills, purpose, and leadership evidence.</p>
+          <p class="svc-desc">Explore tracks, workshops, mentoring, the leadership passport, IOZ, and the opportunities that follow them.</p>
+          <div class="svc-foot">
+            <span class="svc-owner">SEEC + Career + Alumni + IOZ</span>
+            <span class="svc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </div>
+        </div>
+      </a>
+
+      <a href="services-info.html#student-jobs" class="svc-card reveal">
+        <div class="svc-cap">
+          <div class="svc-cap-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></div>
+          <span class="svc-cap-num" aria-hidden="true">05</span>
+        </div>
+        <div class="svc-panel">
+          <h3>Part-Time Jobs &amp; Employment</h3>
+          <p class="svc-tag">Find campus employment and part-time opportunities via Banner.</p>
+          <p class="svc-desc">Browse open positions, submit applications, and follow your employment status through the Banner workflow.</p>
+          <div class="svc-foot">
+            <span class="svc-badge">Coming soon</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="services-info.html#advising-hub" class="svc-card warm reveal">
+        <div class="svc-cap">
+          <div class="svc-cap-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
+          <span class="svc-cap-num" aria-hidden="true">06</span>
+        </div>
+        <div class="svc-panel">
+          <h3>Student Advising Hub</h3>
+          <p class="svc-tag">Plan, register, and stay on track every semester.</p>
+          <p class="svc-desc">Book an adviser appointment, understand Degree Works, and find registration deadlines and support routes in one place.</p>
+          <div class="svc-foot">
+            <span class="svc-owner">SEEC + Advising + Registrar</span>
+            <span class="svc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </div>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ Journey ============ -->
+<section class="section" id="journey">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="eyebrow">Day one to graduation</span>
+      <h2>The PMU student journey</h2>
+      <p>SEEC walks alongside every student at each stage — from admission to graduation and beyond.</p>
+    </div>
+    <div class="journey-track reveal">
+      <div class="journey-step">
+        <div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h1M9 13h1M14 9h1M14 13h1"/></svg></div>
+        <h5>Admission</h5><p>Your journey begins here.</p>
+      </div>
+      <div class="journey-step">
+        <div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></div>
+        <h5>First year</h5><p>Connect, explore, belong.</p>
+      </div>
+      <div class="journey-step">
+        <div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18M7 15l4-4 3 3 5-6"/></svg></div>
+        <h5>Success</h5><p>Build knowledge, achieve more.</p>
+      </div>
+      <div class="journey-step">
+        <div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14.5L7 22l5-3 5 3-1.5-7.5"/></svg></div>
+        <h5>Leadership</h5><p>Discover purpose, lead with impact.</p>
+      </div>
+      <div class="journey-step">
+        <div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
+        <h5>Experience</h5><p>Gain real-world exposure.</p>
+      </div>
+      <div class="journey-step">
+        <div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></div>
+        <h5>Career</h5><p>Prepare today, inspire tomorrow.</p>
+      </div>
+      <div class="journey-step">
+        <div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg></div>
+        <h5>Graduation</h5><p>Achieve your goals, create your legacy.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Appointment ============ -->
+<section class="section appointment" id="appointment">
+  <div class="container">
+    <div class="appt-grid">
+      <div class="appt-copy reveal">
+        <span class="eyebrow eyebrow--light">Appointments</span>
+        <h2>Talk to someone who can help</h2>
+        <p>Advisers, tutors, counselors, and coordinators keep open hours every week. Pick who you need to see and book a time on the PMU appointment portal.</p>
+        <div class="appt-actions">
+          <a href="https://appointments.pmu.edu.sa/seec" class="btn btn-orange" target="_blank" rel="noopener">
+            Open the booking portal
+            <svg class="btn-static" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14L21 3"/></svg>
+          </a>
+          <a href="#footer" class="btn btn-ghost-light">Not sure who to see?</a>
+        </div>
+        <div class="appt-meta">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 2"/></svg>Sun – Thu, 9:00 AM – 5:00 PM</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4.5 8-11V5l-8-3-8 3v6c0 6.5 8 11 8 11z"/></svg>Counseling sessions stay confidential</span>
+        </div>
+      </div>
+
+      <div class="appt-card reveal">
+        <div class="appt-card-head">
+          <h3>Book with</h3>
+          <span class="badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14L21 3"/></svg>
+            PMU portal
+          </span>
+        </div>
+        <div class="appt-rows">
+          <a class="appt-row" href="https://appointments.pmu.edu.sa/seec?unit=advising" target="_blank" rel="noopener">
+            <span class="icn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/></svg></span>
+            <span>
+              <h4>Student Adviser Unit</h4>
+              <p>Course planning, registration, Degree Works</p>
+            </span>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+          </a>
+          <a class="appt-row" href="https://appointments.pmu.edu.sa/seec?unit=tutoring" target="_blank" rel="noopener">
+            <span class="icn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+            <span>
+              <h4>Peer Tutoring Unit</h4>
+              <p>Subject help in priority courses</p>
+            </span>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+          </a>
+          <a class="appt-row" href="https://appointments.pmu.edu.sa/seec?unit=counseling" target="_blank" rel="noopener">
+            <span class="icn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 1 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg></span>
+            <span>
+              <h4>Counselor</h4>
+              <p>Wellbeing, accessibility, learning support</p>
+            </span>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+          </a>
+          <a class="appt-row" href="https://appointments.pmu.edu.sa/seec?unit=first-year" target="_blank" rel="noopener">
+            <span class="icn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M16.2 7.8l-2.2 6.4-6.4 2.2 2.2-6.4z"/></svg></span>
+            <span>
+              <h4>First-Year Program Coordinator</h4>
+              <p>Orientation, cohort, and mentor questions</p>
+            </span>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+          </a>
+          <a class="appt-row" href="https://appointments.pmu.edu.sa/seec?unit=leadership" target="_blank" rel="noopener">
+            <span class="icn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14.5L7 22l5-3 5 3-1.5-7.5"/></svg></span>
+            <span>
+              <h4>Leadership Academy Coordinator</h4>
+              <p>Tracks, workshops, leadership passport</p>
+            </span>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+          </a>
+        </div>
+        <div class="appt-card-foot">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+          Every link opens the PMU appointment portal in a new tab.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Support team ============ -->
+<section class="section" id="team">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Meet your support team</span>
+      <h2>The people behind the services</h2>
+      <p>Dedicated professionals ready to guide you every step of the way.</p>
+    </div>
+    <div class="team-grid">
+      <div class="team-card reveal">
+        <span class="team-av">A</span>
+        <span class="team-cat">Academic Support</span>
+        <h3>Academic Advisor</h3>
+        <p>Student Success Advisor</p>
+        </div>
+      <div class="team-card reveal">
+        <span class="team-av">F</span>
+        <span class="team-cat">First Year</span>
+        <h3>FYP Coordinator</h3>
+        <p>First-Year Program Lead</p>
+        </div>
+      <div class="team-card reveal">
+        <span class="team-av">W</span>
+        <span class="team-cat">Wellbeing</span>
+        <h3>Wellness Counselor</h3>
+        <p>Wellbeing & Counseling</p>
+        </div>
+      <div class="team-card reveal">
+        <span class="team-av">S</span>
+        <span class="team-cat">Guidance</span>
+        <h3>Student Advisor</h3>
+        <p>Academic & Career Advising</p>
+        </div>
+      <div class="team-card reveal">
+        <span class="team-av">S</span>
+        <span class="team-cat">Coaching</span>
+        <h3>Success Coach</h3>
+        <p>Student Business Coach</p>
+        </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Impact ============ -->
+<section class="section impact" id="impact">
+  <div class="container">
+    <div class="impact-head reveal">
+      <span class="eyebrow eyebrow--light">Student Affairs in numbers</span>
+      <h2>Impact you can measure</h2>
+    </div>
+    <div class="impact-grid reveal">
+      <div class="impact-item" style="--w:76%;"><div class="num"><span class="count" data-count="1511">0</span></div><div class="label">Students accepted</div><span class="impact-bar"><i></i></span></div>
+      <div class="impact-item" style="--w:83%;"><div class="num"><span class="count" data-count="24793">0</span></div><div class="label">Counseling cases handled</div><span class="impact-bar"><i></i></span></div>
+      <div class="impact-item" style="--w:67%;"><div class="num"><span class="count" data-count="2014">0</span></div><div class="label">Advising signups</div><span class="impact-bar"><i></i></span></div>
+      <div class="impact-item" style="--w:55%;"><div class="num"><span class="count" data-count="992">0</span></div><div class="label">Internship applications</div><span class="impact-bar"><i></i></span></div>
+      <div class="impact-item" style="--w:80%;"><div class="num"><span class="count" data-count="389">0</span></div><div class="label">Graduates employed within 12–15 months</div><span class="impact-bar"><i></i></span></div>
+      <div class="impact-item" style="--w:69%;"><div class="num"><span class="count" data-count="69">0</span><span class="suffix">%</span></div><div class="label">Alumni engagement rate</div><span class="impact-bar"><i></i></span></div>
+    </div>
+    <p class="impact-story reveal">Every number represents a student supported, a pathway opened, and a future moving forward.</p>
+  </div>
+</section>
+
+<!-- ============ Quote ============ -->
+<section class="quote-band">
+  <div class="container reveal">
+    <div class="rule"></div>
+    <blockquote>Every student deserves the opportunity to discover their potential, develop their strengths, and achieve meaningful success.</blockquote>
+    <cite>Student Excellence &amp; Empowerment Center</cite>
+  </div>
+</section>
+
+<!-- ============ Connect ============ -->
+<section class="section section--mist">
+  <div class="container connect-grid">
+    <div class="connect-media reveal">
+      <img src="https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=900&q=80" alt="Students working together in a study space at PMU">
+      <div class="connect-badge">
+        <strong>Sun – Thu, 9:00 AM – 5:00 PM</strong>
+        <span>SEEC Center · Al Khobar campus</span>
+      </div>
+    </div>
+    <div class="connect-copy reveal">
+      <span class="eyebrow">Ways to reach us</span>
+      <h2>We're here for you</h2>
+      <p>However you would like to connect, there is a path that fits — in person, online, or with a quick message.</p>
+      <div class="connect-list">
+        <a class="connect-item" href="#footer">
+          <span class="icn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+          <span>
+            <h4>Visit SEEC</h4>
+            <p>Drop by the center on the Al Khobar campus to explore resources and get support in person.</p>
+          </span>
+          <span class="svc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a class="connect-item" href="#appointment">
+          <span class="icn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
+          <span>
+            <h4>Schedule an appointment</h4>
+            <p>Meet an adviser, tutor, mentor, or counselor — booking takes about two minutes.</p>
+          </span>
+          <span class="svc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a class="connect-item" href="parent-support.html">
+          <span class="icn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+          <span>
+            <h4>Parent support</h4>
+            <p>Information written for families on how support works and what parents can access.</p>
+          </span>
+          <span class="svc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Resources ============ -->
+<section class="util-strip" id="resources">
+  <div class="container util-ticker">
+    <a href="#" class="ticker-item">
+      <span class="icn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
+      <span class="ticker-text"><h5>Upcoming events</h5><span>Workshops and activities to grow and connect</span></span>
+      <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+    </a>
+    <a href="services-info.html#student-jobs" class="ticker-item">
+      <span class="icn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></span>
+      <span class="ticker-text"><h5>Student opportunities</h5><span>Part-time jobs, internships, and leadership roles</span></span>
+      <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+    </a>
+    <a href="#" class="ticker-item">
+      <span class="icn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+      <span class="ticker-text"><h5>Resources</h5><span>Guides and tools at your fingertips</span></span>
+      <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+    </a>
+  </div>
+</section>
+
+</main>
+
+<!-- ================================================================
+     [NG] HOME — HTML  →  home.component.html                      END
+     ================================================================ -->
+
+<!-- ================================================================
+     [NG] FOOTER — HTML  →  footer.component.html                  START
+     ================================================================ -->
+
+<!-- ============ Footer ============ -->
+<footer id="footer">
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-col">
+        <div class="foot-brand">
+          <img class="brand-mark" id="footBrandMark" alt="Prince Mohammad Bin Fahd University">
+          <div>
+            <h4>SEEC</h4>
+            <span>Student Excellence &amp; Empowerment Center</span>
+          </div>
+        </div>
+        <p class="desc">Supporting students in their growth by creating a nurturing and inclusive environment where they can thrive both academically and personally.</p>
+        <div class="foot-social">
+          <a href="#" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-7.6 8.7L23 22h-6.9l-5.4-6.9L4.4 22H1.3l8.1-9.3L1 2h7l4.9 6.3zM16.6 20h1.9L7.5 3.9H5.5z"/></svg></a>
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
+          <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.55 4.78 5.86V21h-4v-5.4c0-1.3-.02-2.96-1.8-2.96-1.8 0-2.08 1.4-2.08 2.86V21H9z"/></svg></a>
+          <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor" stroke="none"/></svg></a>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h5>Services</h5>
+        <ul>
+          <li><a href="first-year-experience.html">First-Year Experience</a></li>
+          <li><a href="services-info.html#peer-fellows">Peer-to-Peer Fellows</a></li>
+          <li><a href="services-info.html#peer-tutoring">Peer Tutoring Support</a></li>
+          <li><a href="services-info.html#advising-hub">Student Advising Hub</a></li>
+          <li><a href="services-info.html#wellbeing">Wellbeing &amp; Learning Support</a></li>
+          <li><a href="services-info.html#leadership">Leadership Academy</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h5>Quick access</h5>
+        <ul>
+          <li><a href="#overview">Visit SEEC</a></li>
+          <li><a href="#appointment">Schedule an appointment</a></li>
+          <li><a href="#footer">Contact us</a></li>
+          <li><a href="parent-support.html">Parent support</a></li>
+          <li><a href="services-info.html#student-jobs">Student opportunities</a></li>
+          <li><a href="student-affairs-in-numbers.html">Student Affairs in numbers</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h5>Contact</h5>
+        <ul class="foot-contact">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 6L2 7"/></svg><a href="mailto:studentexcellence@pmu.edu.sa">studentexcellence@pmu.edu.sa</a></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Prince Mohammad Bin Fahd University, Al Khobar, Saudi Arabia</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><a href="tel:+966138499999">+966 13 849 9999</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Prince Mohammad Bin Fahd University. All rights reserved.</span>
+      <span><a href="#">Privacy policy</a> · <a href="#">Accessibility</a></span>
+    </div>
+  </div>
+</footer>
+
+<!-- ================================================================
+     [NG] FOOTER — HTML  →  footer.component.html                  END
+     ================================================================ -->
+
+<script id="seec-footer-brand">
+/* ============================================================
+   [NG] FOOTER — TS  →  footer.component.ts (mirror the navbar
+   brand mark into the footer so both use a single logo asset)  START
+   ============================================================ */
+(function(){
+  var navMark = document.querySelector('.navbar .brand-mark');
+  var footMark = document.getElementById('footBrandMark');
+  if(navMark && footMark) footMark.src = navMark.src;
+})();
+/* ============================================================
+   [NG] FOOTER — TS  →  footer.component.ts                     END
+   ============================================================ */
+</script>
+<script>
+/* ============================================================
+   [NG] HEADER — TS  →  header.component.ts
+   (mobile drawer open/close, sticky navbar shadow, Services/Support
+   dropdown toggle)                                            START
+   ============================================================ */
+/* Frontend only: mobile menu, sticky nav shadow, scroll reveal. No data, no booking logic. */
+(function(){
+  const menu = document.getElementById('mobileMenu');
+  const scrim = document.getElementById('menuScrim');
+  const toggle = document.getElementById('menuToggle');
+
+  function openMenu(){ menu.classList.add('open'); scrim.classList.add('open'); toggle.setAttribute('aria-expanded','true'); document.body.style.overflow='hidden'; }
+  function closeMenu(){ menu.classList.remove('open'); scrim.classList.remove('open'); toggle.setAttribute('aria-expanded','false'); document.body.style.overflow=''; }
+
+  toggle.addEventListener('click', openMenu);
+  document.getElementById('menuClose').addEventListener('click', closeMenu);
+  scrim.addEventListener('click', closeMenu);
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
+  document.addEventListener('keydown', e => { if(e.key === 'Escape') closeMenu(); });
+
+  const nav = document.getElementById('navbar');
+  const onScroll = () => nav.classList.toggle('is-stuck', window.scrollY > 8);
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  /* Services / Support nav dropdowns — click to toggle (hover still works via CSS) */
+  const navDds = document.querySelectorAll('.nav-dd');
+  function closeAllDds(){
+    navDds.forEach(dd => { dd.classList.remove('open'); dd.querySelector('.nav-dd-trigger').setAttribute('aria-expanded','false'); });
+  }
+  navDds.forEach(dd => {
+    const trigger = dd.querySelector('.nav-dd-trigger');
+    trigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isOpen = dd.classList.contains('open');
+      closeAllDds();
+      if(!isOpen){ dd.classList.add('open'); trigger.setAttribute('aria-expanded','true'); }
+    });
+  });
+  document.addEventListener('click', closeAllDds);
+  document.addEventListener('keydown', e => { if(e.key === 'Escape') closeAllDds(); });
+  /* [NG] HEADER — TS  END */
+
+  /* [NG] HOME — TS  →  home.component.ts (scroll-reveal-on-intersect for
+     home page sections)                                       START */
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const items = document.querySelectorAll('.reveal');
+  if(reduce || !('IntersectionObserver' in window)){
+    items.forEach(el => el.classList.add('in'));
+  } else {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          const group = entry.target.parentElement;
+          const siblings = [...group.querySelectorAll(':scope > .reveal')];
+          const i = Math.max(0, siblings.indexOf(entry.target));
+          entry.target.style.transitionDelay = Math.min(i * 60, 300) + 'ms';
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, {rootMargin:'0px 0px -8% 0px', threshold:0.08});
+    items.forEach(el => io.observe(el));
+  }
+  /* [NG] HOME — TS  END */
+})();
+</script>
+<script>
+/* ============================================================
+   [NG] HOME — TS  →  home.component.ts (continued — impact-counter
+   count-up animation)                                          START
+   ============================================================ */
+(function(){
+  "use strict";
+  var items = Array.prototype.slice.call(document.querySelectorAll('.impact-item'));
+  if(!items.length) return;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function animate(el){
+    var span = el.querySelector('.count');
+    var target = parseInt(span.dataset.count, 10);
+    el.classList.add('in');
+    if(reduce){ span.textContent = target.toLocaleString('en-US'); return; }
+    var t0 = null, dur = 1300;
+    function step(ts){
+      if(!t0) t0 = ts;
+      var p = Math.min((ts - t0) / dur, 1);
+      span.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))).toLocaleString('en-US');
+      if(p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  if(reduce || !('IntersectionObserver' in window)){
+    items.forEach(animate);
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ animate(en.target); io.unobserve(en.target); }
+      });
+    }, {threshold:.4});
+    items.forEach(function(el){ io.observe(el); });
+  }
+  /* [NG] HOME — TS  END */
+})();
+</script>
+<style id="seec-login-css">
+/* ============================================================
+   [NG] HEADER — CSS  →  header.component.css (continued — profile
+   avatar button + account dropdown menu)                     START
+   ============================================================ */
+/* nav login controls */
+/* profile control: avatar-only button, opens a dropdown menu */
+.profile-wrap{position:relative;}
+.profile-btn{
+  display:flex;align-items:center;justify-content:center;width:40px;height:40px;flex-shrink:0;
+  border-radius:50%;border:1.5px solid var(--gray-300);background:#fff;color:var(--navy-900);
+  padding:0;transition:border-color .2s var(--ease), background .2s var(--ease), transform .15s var(--ease);
+}
+.profile-btn:hover{border-color:var(--navy-900);background:var(--navy-050);}
+.profile-btn svg{width:19px;height:19px;}
+.profile-btn.is-authed{
+  border-color:transparent;background:var(--navy-950);color:#fff;
+  font-family:var(--font-display);font-weight:600;font-size:14px;
+}
+.profile-btn.is-authed:hover{background:var(--navy-800);}
+.profile-wrap.open .profile-btn{border-color:var(--navy-900);background:var(--navy-050);}
+.profile-wrap.open .profile-btn.is-authed{background:var(--navy-800);}
+
+/* pre-login trigger: a normal "Login" button rather than an icon-only circle */
+.profile-btn.profile-btn--login{
+  width:auto;height:auto;border-radius:var(--r-sm);padding:10px 18px;gap:8px;
+  font-family:var(--font-display);font-weight:600;font-size:13.5px;line-height:1.6;
+}
+.profile-btn.profile-btn--login svg{width:17px;height:17px;flex-shrink:0;}
+
+/* mobile menu: full-width login button, or full-width signed-in name + sign out */
+.profile-wrap--mobile{width:100%;display:flex;flex-direction:column;gap:12px;}
+.mm-profile{display:flex;align-items:center;gap:12px;}
+.mm-profile .av{
+  width:44px;height:44px;border-radius:50%;background:var(--orange-500);color:#fff;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:600;font-size:16px;
+}
+.mm-profile-info strong{display:block;font-family:var(--font-display);font-size:15px;font-weight:600;color:var(--navy-900);}
+.mm-profile-info span{display:block;font-size:12px;color:var(--gray-500);margin-top:2px;}
+
+.profile-menu{
+  position:absolute;top:calc(100% + 12px);right:0;
+  background:#fff;border-radius:var(--r-lg);box-shadow:var(--shadow-lg);border:1px solid var(--gray-200);
+  padding:16px;width:240px;z-index:70;transform:translateY(8px);
+  opacity:0;visibility:hidden;pointer-events:none;
+  transition:opacity .18s var(--ease), transform .18s var(--ease), visibility .18s;
+}
+.profile-wrap.open .profile-menu{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0);}
+.profile-menu .pm-head{display:flex;align-items:center;gap:12px;padding-bottom:14px;margin-bottom:14px;border-bottom:1px solid var(--gray-100);}
+.profile-menu .pm-head .av{width:36px;height:36px;border-radius:50%;background:var(--orange-500);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:600;font-size:14px;flex-shrink:0;}
+.profile-menu .pm-head strong{display:block;font-family:var(--font-display);font-size:13.5px;font-weight:600;color:var(--navy-900);}
+.profile-menu .pm-head span{display:block;font-size:10.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--gray-500);margin-top:3px;}
+.profile-menu p{font-size:12.5px;color:var(--gray-500);line-height:1.55;margin-bottom:14px;}
+.profile-menu .btn{width:100%;font-size:13.5px;padding:11px 18px;}
+
+@media(max-width:1080px){
+  .nav-cta .profile-wrap{display:none;}
+  .mobile-menu .profile-wrap{margin-top:10px;}
+}
+/* ============================================================
+   [NG] HEADER — CSS  →  header.component.css (continued)         END
+   ============================================================ */
+
+/* ============================================================
+   [NG] HOME — CSS  →  home.component.css (continued — form
+   login-required gate overlay)                                START
+   ============================================================ */
+/* form gate */
+.gate-wrap{position:relative;}
+.gate-overlay{position:absolute;inset:0;z-index:5;border-radius:0 0 var(--r-lg) var(--r-lg);
+  background:linear-gradient(180deg, rgba(245,247,251,.6), rgba(245,247,251,.96) 34%);
+  backdrop-filter:blur(3.5px);display:flex;align-items:center;justify-content:center;padding:34px;}
+.gate-card{text-align:center;max-width:380px;}
+.gate-card .icn{width:54px;height:54px;border-radius:50%;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(145deg,var(--navy-950),var(--navy-700));color:#fff;box-shadow:var(--shadow-md);}
+.gate-card .icn svg{width:23px;height:23px;}
+.gate-card h4{font-family:var(--font-display);font-size:17px;font-weight:600;color:var(--navy-900);}
+.gate-card p{font-size:13.5px;color:var(--gray-500);margin-top:8px;line-height:1.6;}
+.gate-card .btn{margin-top:18px;}
+
+/* FYE welcome banner */
+.welcome-banner{background:linear-gradient(135deg,var(--navy-950),var(--navy-800));border-radius:var(--r-lg);
+  padding:26px 30px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;box-shadow:var(--shadow-md);margin-bottom:40px;}
+.welcome-banner .av{width:48px;height:48px;border-radius:50%;background:var(--orange-500);display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-serif);font-size:21px;color:#fff;flex-shrink:0;}
+.welcome-banner h3{color:#fff;font-size:18px;font-weight:600;}
+.welcome-banner p{color:#b9c6dc;font-size:13.5px;margin-top:4px;line-height:1.6;max-width:640px;}
+/* ============================================================
+   [NG] HOME — CSS  →  home.component.css (continued)              END
+   ============================================================ */
+</style>
+<script>
+/* ============================================================
+   [NG] GLOBAL — TS  →  auth.service.ts (shared demo-auth state:
+   used by the header's profile menu AND by login-gated sections
+   on the home page)                                            START
+   ============================================================ */
+/* ============================================================
+   SEEC demo login (frontend only).
+   Persists via localStorage when available (works locally and
+   when deployed); falls back to per-page memory otherwise.
+   ============================================================ */
+(function(){
+  "use strict";
+  var mem = null;
+  var store = {
+    get: function(){ try{ return JSON.parse(localStorage.getItem('seecDemoUser')); }catch(e){ return mem; } },
+    set: function(v){ mem = v; try{ localStorage.setItem('seecDemoUser', JSON.stringify(v)); }catch(e){} },
+    clear: function(){ mem = null; try{ localStorage.removeItem('seecDemoUser'); }catch(e){} }
+  };
+  var PROFILES = {
+    student: { role:'student', label:'Student', name:'Sara Al-Demo', first:'Sara', id:'22222222',
+               email:'22222222@pmu.edu.sa', college:'College of Computer Engineering & Science', major:'Software Engineering',
+               cohort:'Fall 2026 · First-Year Cohort C', term:'Fall 2026', advisorName:'Dr. Huda Al-Amri',
+               peerFellowName:'Nora Al-Qahtani', peerFellowEmail:'n.alqahtani@pmu.edu.sa' },
+    faculty: { role:'faculty', label:'Faculty', name:'Dr. Fahad Al-Demo', dept:'College of Computer Engineering & Science',
+               email:'f.aldemo@pmu.edu.sa' }
+  };
+
+  /* ---------- nav controls ----------
+     No login modal: clicking "Log in" (or a "Login required" link)
+     signs the demo user straight in as the sample student — a real
+     deploy would swap this for the PMU SSO redirect. */
+  function closeAllProfileMenus(){
+    document.querySelectorAll('.profile-wrap.open').forEach(function(w){
+      w.classList.remove('open');
+      var b = w.querySelector('.profile-btn'); if(b) b.setAttribute('aria-expanded','false');
+    });
+  }
+
+  function navControls(){
+    var user = store.get();
+
+    (function(){
+      var host = document.querySelector('#navbar .nav-cta');
+      if(!host) return;
+      var old = host.querySelector('.profile-wrap');
+      if(old) old.remove();
+
+      var wrap = document.createElement('div'); wrap.className = 'profile-wrap';
+      var btn = document.createElement('button');
+      btn.type = 'button'; btn.className = 'profile-btn';
+
+      if(user){
+        btn.classList.add('is-authed');
+        btn.setAttribute('aria-haspopup', 'true'); btn.setAttribute('aria-expanded', 'false');
+        btn.setAttribute('aria-label', 'Account menu');
+        btn.innerHTML = '<span>' + (user.role==='student'?'S':'F') + '</span>';
+
+        var menu = document.createElement('div'); menu.className = 'profile-menu';
+        menu.innerHTML =
+          '<div class="pm-head">' +
+            '<span class="av">' + (user.role==='student'?'S':'F') + '</span>' +
+            '<span><strong>' + (user.role==='student' ? user.id : user.name) + '</strong><span>' + user.label + ' · demo</span></span>' +
+          '</div>' +
+          '<button type="button" class="btn btn-outline-navy">Sign out</button>';
+        menu.querySelector('button').addEventListener('click', function(){ store.clear(); render(); });
+
+        btn.addEventListener('click', function(e){
+          e.stopPropagation();
+          var isOpen = wrap.classList.contains('open');
+          closeAllProfileMenus();
+          if(!isOpen){ wrap.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); }
+        });
+
+        wrap.appendChild(btn); wrap.appendChild(menu);
+      } else {
+        btn.classList.add('profile-btn--login');
+        btn.setAttribute('aria-label', 'Log in');
+        btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>Login</span>';
+        btn.addEventListener('click', function(){ store.set(PROFILES.student); render(); });
+        wrap.appendChild(btn);
+      }
+
+      var toggle = host.querySelector('.menu-toggle');
+      if(toggle){ host.insertBefore(wrap, toggle); } else { host.appendChild(wrap); }
+    })();
+
+    (function(){
+      var host = document.getElementById('mobileMenu');
+      if(!host) return;
+      var old = host.querySelector('.profile-wrap');
+      if(old) old.remove();
+
+      var wrap = document.createElement('div'); wrap.className = 'profile-wrap profile-wrap--mobile';
+
+      if(user){
+        wrap.innerHTML =
+          '<div class="mm-profile">' +
+            '<span class="av">' + (user.role==='student'?'S':'F') + '</span>' +
+            '<span class="mm-profile-info"><strong>' + user.name + '</strong><span>' + user.label + ' · demo</span></span>' +
+          '</div>' +
+          '<button type="button" class="btn btn-outline-navy btn-block">Sign out</button>';
+        wrap.querySelector('button').addEventListener('click', function(){ store.clear(); render(); });
+      } else {
+        wrap.innerHTML = '<button type="button" class="btn btn-outline-navy btn-block">Login</button>';
+        wrap.querySelector('button').addEventListener('click', function(){ store.set(PROFILES.student); render(); });
+      }
+
+      host.appendChild(wrap);
+    })();
+  }
+  document.addEventListener('click', closeAllProfileMenus);
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeAllProfileMenus(); });
+
+  /* "Student Support" nav links (desktop dropdown + mobile accordion):
+     auto sign in as the sample student, then jump to the Get Support section. */
+  document.addEventListener('click', function(e){
+    var link = e.target.closest('#studentSupportNavLink, #studentSupportNavLinkMobile');
+    if(!link) return;
+    e.preventDefault();
+    store.set(PROFILES.student);
+    render();
+    var target = document.getElementById('appointment');
+    if(target) target.scrollIntoView({ behavior:'smooth' });
+  });
+
+  /* ---------- form gating + autofill ---------- */
+  var GATES = [
+    { body:'fyeFormBody',     role:'student', what:'the First-Year Support Meeting form' },
+    { body:'supportFormBody', role:'student', what:'the Student Service Request form' },
+    { body:'facFormBody',     role:'faculty', what:'the referral form' }
+  ];
+
+  function setVal(id, v){ var el=document.getElementById(id); if(el && !el.dataset.userEdited){ el.value=v; } }
+
+  function autofill(user){
+    if(!user) return;
+    if(user.role==='student'){
+      /* FYE form */          setVal('fName',user.name); setVal('fId',user.id); setVal('fCollege',user.college+' \u2014 '+user.major);
+      /* Get Support form */  setVal('sId',user.id); setVal('sName',user.name); setVal('sEmail',user.email);
+                              setVal('sCollege',user.college); setVal('sMajor',user.major);
+    }
+    if(user.role==='faculty'){ setVal('rName',user.name); setVal('rDept',user.dept); }
+  }
+
+  function clearFill(){
+    ['fName','fId','fCollege','sId','sName','sEmail','sCollege','sMajor','rName','rDept'].forEach(function(id){
+      var el=document.getElementById(id); if(el && !el.dataset.userEdited) el.value='';
+    });
+  }
+  document.addEventListener('input', function(e){
+    if(e.target && e.target.matches('input,select,textarea')) e.target.dataset.userEdited='1';
+  });
+
+  function gates(){
+    var user = store.get();
+    GATES.forEach(function(g){
+      var body = document.getElementById(g.body);
+      if(!body) return;
+      var shell = body.closest('.form-shell') || body;
+      shell.classList.add('gate-wrap');
+      var ov = shell.querySelector('.gate-overlay');
+      var authorized = user && user.role === g.role;
+      if(authorized){ if(ov) ov.remove(); return; }
+      if(!ov){
+        ov = document.createElement('div'); ov.className='gate-overlay';
+        var who = g.role==='student' ? 'Student' : 'Faculty';
+        var cross = user ? '<p style="margin-top:6px;">You are signed in as <strong>' + user.label + '</strong> \u2014 this form needs a ' + who.toLowerCase() + ' account.</p>' : '';
+        ov.innerHTML = '<div class="gate-card">' +
+          '<span class="icn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>' +
+          '<h4>' + who + ' login required</h4>' +
+          '<p>Sign in with your default PMU credentials to open ' + g.what + '.</p>' + cross +
+          '<button type="button" class="btn btn-orange">Log in as ' + who + ' (demo)</button></div>';
+        ov.querySelector('button').addEventListener('click', function(){
+          store.set(PROFILES[g.role]); render();
+        });
+        shell.appendChild(ov);
+      }
+    });
+  }
+
+  /* ---------- FYE personalized welcome ---------- */
+  function fyeWelcome(){
+    var user = store.get();
+    var topics = document.getElementById('topics');
+    var existing = document.getElementById('fyeWelcome');
+    if(!topics) return;
+    if(user && user.role==='student'){
+      if(existing) return;
+      var b = document.createElement('div');
+      b.id='fyeWelcome'; b.className='welcome-banner';
+      b.innerHTML = '<span class="av">'+user.first.charAt(0)+'</span><div>' +
+        '<h3>Welcome, ' + user.first + '</h3>' +
+        '<p>Your first year at PMU starts here. This First-Year Success Hub helps you follow your orientation steps, connect with your Academic Advisor and Peer Fellow, access key student resources, and stay on track throughout your first semester.</p></div>';
+      topics.querySelector('.container').insertBefore(b, topics.querySelector('.section-head'));
+    } else if(existing){ existing.remove(); }
+  }
+
+  function render(){
+    navControls();
+    gates();
+    var user = store.get();
+    user ? autofill(user) : clearFill();
+    fyeWelcome();
+  }
+  render();
+  /* public API for form submit guards */
+  window.SEEC = {
+    getUser: function(){ return store.get(); },
+    requireRole: function(role){
+      var u = store.get();
+      if(u && u.role === role) return true;
+      store.set(PROFILES[role]);
+      render();
+      return true;
+    }
+  };
+})();
+/* ============================================================
+   [NG] GLOBAL — TS  →  auth.service.ts                                                           END
+   ============================================================ */
+</script>
+
+</body>
+</html>
